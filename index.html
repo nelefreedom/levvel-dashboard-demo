@@ -1,0 +1,1663 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toekomstfonds Jongeren: wat vertellen professionals?</title>
+<style>
+:root{
+  --page:#EFEFFA; --card:#FCFCFC; --ink:#121624; --soft:#4B4F5E; --faint:#898fa3;
+  --hero:#2F4858; --accent:#2a78d6; --wash:#E6EEFA;
+  /* tekstkleuren op de hero/footer: standaard wit (donkere hero); een licht
+     merk (bijv. Solidaridad-geel) zet deze via het thema op donker */
+  --hero-ink:#fff; --hero-soft:rgba(255,255,255,.88); --hero-line:rgba(255,255,255,.3);
+  --hero-chip:rgba(255,255,255,.16); --hero-counter:rgba(255,255,255,.13);
+  --hero-counter-line:rgba(255,255,255,.22); --hero-counter-soft:rgba(255,255,255,.75);
+  --hero-blob:rgba(255,255,255,.10); --foot-ink:rgba(255,255,255,.75);
+  --line:#E4E6F2; --track:#E9EBF7; --ghost:#D6D8E6;
+  --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100; --s4:#008300;
+  --s5:#4a3aa7; --s6:#e34948; --s7:#e87ba4; --s8:#eb6834;
+  --s9:#00879e; --s10:#b04ac2; --s11:#8a6f42; --s12:#5d6b91;
+  --radius:18px; --shadow:0 4px 18px rgba(18,22,36,.08);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Aptos","Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+     background:var(--page); color:var(--ink); font-size:16.5px; line-height:1.65}
+.wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+h1,h2,h3,.kicker,.counter b,.count-pill,.tag{font-family:"Poppins","Aptos","Segoe UI",sans-serif}
+h1{font-size:clamp(1.7rem,4vw,2.7rem); line-height:1.15; font-weight:700}
+h2{font-size:clamp(1.3rem,2.6vw,1.7rem); font-weight:700; line-height:1.25}
+h3{font-weight:700; line-height:1.3}
+
+/* ---------- hero ---------- */
+header.hero{background:var(--hero); color:var(--hero-ink); padding:52px 0 84px;
+  border-radius:0 0 42px 42px; position:relative; overflow:hidden}
+header.hero .wrap{position:relative; z-index:1}
+.vorm{position:absolute; border-radius:50%; z-index:0; background:var(--hero-blob)}
+.vorm.v1{width:430px; height:170px; transform:rotate(-18deg); right:-160px; top:-90px}
+.vorm.v2{width:290px; height:120px; transform:rotate(-18deg); right:200px; top:-70px; opacity:.7}
+.vorm.v3{width:380px; height:150px; transform:rotate(-14deg); right:-110px; bottom:-90px; opacity:.6}
+@media(max-width:900px){.vorm{display:none}}
+.kicker{display:inline-block; background:var(--hero-chip); border:1px solid var(--hero-line);
+  color:var(--hero-ink); padding:5px 14px; border-radius:999px; font-size:.8rem; letter-spacing:.05em;
+  text-transform:uppercase; margin-bottom:14px; font-weight:600}
+p.lead{max-width:680px; margin-top:14px; font-size:1.05rem; color:var(--hero-soft); white-space:pre-wrap}
+.counters{display:flex; flex-wrap:wrap; gap:14px; margin-top:28px}
+.counter{background:var(--hero-counter); border:1px solid var(--hero-counter-line);
+  border-radius:16px; padding:12px 22px; min-width:120px}
+.counter b{display:block; font-size:2rem; line-height:1.1}
+.counter span{font-size:.85rem; color:var(--hero-counter-soft)}
+
+/* ---------- leeswijzer (overlapt hero) ---------- */
+.overlap{margin-top:-46px; position:relative; z-index:2}
+.card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:24px}
+.leeswijzer h3{font-size:1.05rem; margin-bottom:12px}
+.leeswijzer ol{list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px 20px}
+.leeswijzer li{display:flex; gap:11px; font-size:.92rem; color:var(--soft); line-height:1.45}
+.leeswijzer li b{color:var(--ink)}
+.leeswijzer .stap{flex:none; width:28px; height:28px; border-radius:50%; background:var(--wash); color:var(--accent);
+  font-weight:700; display:flex; align-items:center; justify-content:center; font-size:.9rem}
+
+/* ---------- sticky werkbalk ---------- */
+.toolbar{position:sticky; top:0; z-index:40; background:rgba(252,252,252,.94);
+  backdrop-filter:blur(8px); box-shadow:0 2px 12px rgba(18,22,36,.08); margin-top:22px}
+.toolbar .wrap{display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; padding-top:10px; padding-bottom:10px}
+.count-pill{font-weight:700; font-size:.92rem; background:var(--wash); color:var(--ink);
+  border-radius:999px; padding:5px 14px; white-space:nowrap}
+.count-pill .dim{color:var(--faint); font-weight:500}
+button.reset{background:none; border:1.5px solid var(--line); border-radius:999px; color:var(--soft);
+  padding:5px 14px; font:inherit; font-size:.88rem; cursor:pointer}
+button.reset:hover{border-color:var(--accent); color:var(--accent)}
+button.reset[disabled]{opacity:.4; cursor:default}
+.toolbar label{color:var(--soft); font-size:.88rem}
+.toolbar select, .toolbar input[type="search"]{font:inherit; font-size:.9rem; color:var(--ink);
+  background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:6px 10px}
+.toolbar input[type="search"]{min-width:200px}
+.legend{display:flex; flex-wrap:wrap; gap:2px 6px; align-items:center}
+.legend .chip, .filterpanel .chip{display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--line);
+  border-radius:999px; padding:4px 12px; cursor:pointer; color:var(--soft); background:#fff;
+  font-size:.84rem; font-weight:600}
+.legend .chip .dot{width:10px; height:10px; border-radius:50%; flex:none}
+.legend .chip.active, .filterpanel .chip.active{background:var(--accent); border-color:var(--accent); color:#fff}
+.legend .chip.active .n, .filterpanel .chip.active .n{color:rgba(255,255,255,.8)}
+.legend .chip .n, .filterpanel .chip .n{color:var(--faint); font-weight:500}
+/* legenda-chips ogen als legenda (geen rand of vlak), niet als filterknoppen;
+   pas bij hover tonen ze dat je erop kunt klikken om te filteren */
+.legend .chip{border:none; background:none; padding:3px 9px}
+.legend .chip:hover{background:var(--wash); color:var(--accent)}
+.legend .chip.active{background:var(--accent); color:#fff}
+/* tweede werkbalkregel: de kleurlaag, visueel gescheiden van de filters */
+.toolbar .trow2{border-top:1px solid var(--line); padding-top:6px; padding-bottom:9px; row-gap:2px}
+.tlabel{color:var(--faint); font-size:.82rem; font-weight:600}
+.follow-chip{display:none; align-items:center; gap:8px; background:var(--ink); color:#fff;
+  border-radius:999px; padding:5px 14px; font-size:.86rem; cursor:pointer; border:none; font-family:inherit}
+.follow-chip.on{display:inline-flex}
+.follow-chip .x{opacity:.7; font-weight:700}
+/* actieve filters: verwijderbare chips in de werkbalk */
+.fchip{display:inline-flex; align-items:center; gap:7px; background:var(--wash); color:var(--ink);
+  border:1.5px solid var(--accent); border-radius:999px; padding:4px 12px; font-size:.84rem;
+  font-weight:600; cursor:pointer; font-family:inherit}
+.fchip .x{color:var(--accent); font-weight:700}
+.fchip:hover{background:var(--accent); color:#fff}
+.fchip:hover .x{color:#fff}
+/* uitklapbaar filterpaneel: alle keuzevragen met aanvinkbare opties */
+.filterpanel{border-top:1px solid var(--line); background:rgba(252,252,252,.97)}
+.filterpanel .wrap{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:14px 26px; padding-top:14px; padding-bottom:16px}
+.filterpanel h4{font-size:.72rem; font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  color:var(--faint); margin-bottom:7px}
+.filterpanel .fopts{display:flex; flex-wrap:wrap; gap:6px}
+button.reset.open{background:var(--ink); border-color:var(--ink); color:#fff}
+/* meting-wissel (tijdvergelijking): alle metingen / één meting / vergelijk */
+.meting-switch{display:none; align-items:center; background:#fff;
+  border:1.5px solid var(--line); border-radius:999px; padding:2px; gap:2px; flex-wrap:wrap}
+.meting-switch.on{display:inline-flex}
+.meting-switch button{background:none; border:none; border-radius:999px; padding:4px 12px;
+  font:inherit; font-size:.84rem; font-weight:600; color:var(--soft); cursor:pointer; white-space:nowrap}
+.meting-switch button:hover{color:var(--accent)}
+.meting-switch button.active{background:var(--ink); color:#fff}
+.meting-switch button .n{color:var(--faint); font-weight:500; font-size:.78rem}
+.meting-switch button.active .n{color:rgba(255,255,255,.75)}
+
+/* ---------- secties & kaarten ---------- */
+main{padding-bottom:10px}
+/* 2 kolommen: smalle kaarten paren twee-aan-twee, brede/volle kaarten nemen de
+   hele rij — zo vallen er geen gaten. dense vult een losse smalle kaart aan;
+   stretch maakt kaarten in dezelfde rij even hoog. */
+.grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(min(480px,100%),1fr));
+  padding:8px 0 30px; grid-auto-flow:row dense}
+.section-head{grid-column:1/-1; margin:34px 0 0}
+.section-head h2{color:var(--ink)}
+.section-head p{color:var(--soft); max-width:760px; margin-top:6px; font-size:.98rem; white-space:pre-wrap}
+.qcard{grid-column:auto}
+.qcard.wide{grid-column:1/-1}
+@media(min-width:780px){.qcard.wide2{grid-column:span 2}}
+.qcard h3{font-size:1.02rem; margin:0 0 2px; padding-right:52px}
+.qcard .sub{color:var(--faint); font-size:.82rem; margin-bottom:12px}
+/* leeswijzer per grafiek: hoe je hem leest, zonder de naam van het vraagtype.
+   Zonder deze regel leest een meerkeuzevraag als een gewone keuzevraag en een
+   rangschikvraag als een gestapelde balk zonder betekenis. */
+.qtype{display:flex; flex-wrap:wrap; gap:5px 9px; align-items:baseline; margin:6px 0 2px}
+.qhint{font-size:.82rem; color:var(--soft); line-height:1.4; flex:1 1 220px}
+
+/* ---------- stippenmuur: alle verhalen als klikbare stippen ---------- */
+.dotwall{display:flex; flex-wrap:wrap; gap:7px; margin:4px 0 2px}
+.dotwall .pdot{width:22px; height:22px; border-radius:50%; border:2px solid #fff; padding:0;
+  cursor:pointer; box-shadow:0 1px 3px rgba(18,22,36,.18); transition:transform .12s}
+.dotwall .pdot:hover{transform:scale(1.35)}
+.dotwall .pdot.ghost{opacity:.3; box-shadow:none; transform:none; cursor:default}
+.dotwall .pdot.followed{outline:3px solid var(--ink); outline-offset:2px}
+.qcard{position:relative}
+.cardtools{position:absolute; top:20px; right:18px}
+.cardtools button{background:none; border:none; color:var(--faint); cursor:pointer;
+  font-size:.8rem; padding:2px 8px; border-radius:8px; font-family:inherit}
+.cardtools button:hover{color:var(--accent); background:var(--wash)}
+.qcard .foot{color:var(--faint); font-size:.82rem; margin-top:8px}
+table.tbl{width:100%; border-collapse:collapse; font-size:.86rem; margin-top:6px}
+table.tbl td, table.tbl th{text-align:left; padding:5px 8px; border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums}
+table.tbl th{color:var(--soft)}
+.insight{margin-top:14px; padding:12px 16px; background:var(--wash);
+  border-left:5px solid var(--accent); border-radius:0 12px 12px 0;
+  font-size:.92rem; line-height:1.55; color:var(--ink)}
+.insight .ilabel{display:block; font-size:.7rem; font-weight:700; letter-spacing:.07em;
+  text-transform:uppercase; color:var(--accent); margin-bottom:3px}
+
+/* ---------- balken ---------- */
+.barrow{display:grid; grid-template-columns:minmax(120px,34%) 1fr auto; gap:12px; align-items:center;
+  padding:5px 8px; border-radius:10px; cursor:pointer}
+.barrow:hover{background:var(--wash)}
+.barrow.selected{background:var(--wash); outline:2px solid var(--accent)}
+.barrow .lbl{font-size:.88rem; overflow-wrap:anywhere; line-height:1.35}
+.barrow .track{position:relative; height:20px; background:var(--track); border-radius:999px; overflow:hidden}
+.barrow .track .ghostbar, .barrow .track .bar{position:absolute; left:0; top:0; bottom:0; border-radius:999px}
+.barrow .track .ghostbar{background:var(--ghost)}
+.barrow .track .bar{background:var(--s1); transition:width .45s cubic-bezier(.2,.7,.3,1)}
+/* gestapelde balk: segmenten in de legendakleuren van de kleurvraag; de
+   pilvorm komt van de track (overflow hidden), segmenten zelf zijn recht */
+.barrow .track .barseg{position:absolute; top:0; bottom:0;
+  transition:width .45s cubic-bezier(.2,.7,.3,1), left .45s cubic-bezier(.2,.7,.3,1)}
+.barrow .val{font-size:.86rem; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap}
+/* vergelijk-modus: per optie één balkje per meting, aandeel binnen die meting */
+.cmp-tracks{display:flex; flex-direction:column; gap:3px; justify-content:center}
+.cmp-tracks .track{height:10px}
+.barrow .val.cmp{line-height:13px}
+.barrow .val.cmp span{display:block; text-align:right; font-size:.8rem}
+
+/* ---------- svg grafieken ---------- */
+svg{display:block; width:100%; height:auto; user-select:none; -webkit-user-select:none}
+svg text{font-family:"Aptos","Segoe UI",sans-serif}
+.pole-label{font-size:12.5px; fill:var(--soft); font-weight:600}
+.ranklegend{display:flex; flex-wrap:wrap; gap:4px 12px}
+.rankkey{display:inline-flex; align-items:center; gap:6px}
+.rankkey .dot{width:10px; height:10px; border-radius:50%; flex:none}
+.ranknote{margin-top:6px}
+.axis-line{stroke:var(--ghost); stroke-width:2}
+.mean-line{stroke:var(--ink); stroke-width:1.6}
+.mean-lbl{font-size:11px; fill:var(--soft)}
+.rdot{stroke:#fff; stroke-width:1.4; cursor:pointer}
+/* weggefilterde stippen: klein, vervaagd en randloos, zodat de selectie opvalt */
+.rdot.ghosted{pointer-events:none; opacity:.35; stroke:none}
+svg.dimmed .rdot:not(.hilite):not(.ghosted){opacity:.3}
+.rdot.hilite{stroke:var(--ink); stroke-width:2.5}
+.hilite-ring{fill:none; stroke:var(--ink); stroke-width:1.5; stroke-dasharray:3 3; pointer-events:none}
+.brushband{fill:var(--wash); stroke:var(--accent); stroke-width:1.2; stroke-dasharray:4 3}
+.tri-edge{stroke:var(--ghost); stroke-width:2; fill:var(--track)}
+.tri-grid{stroke:var(--line); stroke-width:1}
+
+/* ---------- verhalen ---------- */
+.stories{display:grid; grid-template-columns:1fr 1fr; gap:14px; max-height:560px; overflow-y:auto; padding:4px}
+@media(max-width:760px){.stories{grid-template-columns:1fr}}
+.story{background:#fff; border-radius:14px; box-shadow:var(--shadow); padding:16px 18px;
+  border-top:5px solid var(--ghost); cursor:pointer}
+.story:hover{transform:translateY(-1px)}
+.story.followed{outline:3px solid var(--ink)}
+.story .meta{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px}
+.tag{font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em;
+  background:var(--wash); color:var(--accent); border-radius:99px; padding:3px 10px}
+/* de krantenkop van de verteller staat bóven het verhaal: samen één blok */
+.story .kop{font-family:"Poppins","Aptos","Segoe UI",sans-serif; font-weight:700;
+  font-size:1rem; line-height:1.3; color:var(--ink); margin-bottom:7px}
+#drawer .dkop{font-family:"Poppins","Aptos","Segoe UI",sans-serif; font-weight:700;
+  font-size:1.05rem; line-height:1.3; margin-bottom:14px}
+.story .txt{font-size:.9rem; color:var(--ink); white-space:pre-wrap; overflow-wrap:anywhere;
+  display:-webkit-box; -webkit-line-clamp:7; -webkit-box-orient:vertical; overflow:hidden}
+.storybar{margin:2px 0 10px}
+.storybar input[type="search"]{font:inherit; font-size:.9rem; color:var(--ink); width:min(340px,100%);
+  background:#fff; border:1.5px solid var(--line); border-radius:10px; padding:6px 10px}
+.story mark{background:var(--s3); color:#121624; border-radius:3px; padding:0 2px}
+.leeg{color:var(--faint); font-size:.9rem; padding:8px}
+
+/* ---------- media: audio-opnames en bijlagen ---------- */
+.audiofig{margin-top:10px}
+.audiofig figcaption{font-size:.78rem; color:var(--faint); margin-bottom:3px; overflow-wrap:anywhere}
+.audiofig audio{width:100%; height:36px; display:block}
+.tag.audio{background:var(--ink); color:#fff}
+.media-img{max-width:100%; border-radius:10px; margin-top:8px; display:block}
+.media-video{max-width:100%; border-radius:10px; margin-top:8px; display:block}
+.media-doc{display:inline-flex; align-items:center; gap:6px; margin:6px 8px 0 0;
+  font-size:.86rem; color:var(--accent); text-decoration:none; border:1.5px solid var(--line);
+  border-radius:999px; padding:4px 12px; overflow-wrap:anywhere}
+.media-doc:hover{border-color:var(--accent)}
+.media-doc.nofile{color:var(--faint); cursor:default}
+
+/* ---------- tooltip ---------- */
+#tooltip{position:fixed; z-index:90; pointer-events:none; display:none;
+  background:var(--ink); color:#fff; border-radius:10px; padding:8px 12px;
+  font-size:.84rem; max-width:320px; box-shadow:0 6px 20px rgba(18,22,36,.3); line-height:1.4}
+#tooltip .t-title{font-weight:700}
+#tooltip .t-sub{opacity:.75}
+
+/* ---------- detailpaneel ---------- */
+#drawer{position:fixed; top:0; right:0; bottom:0; width:min(460px,94vw); z-index:100;
+  background:var(--card); box-shadow:-10px 0 30px rgba(18,22,36,.25);
+  transform:translateX(105%); transition:transform .2s ease-out; display:flex; flex-direction:column;
+  border-radius:20px 0 0 20px}
+#drawer.open{transform:translateX(0)}
+#drawer .dhead{padding:18px 22px 14px; border-bottom:1px solid var(--line)}
+#drawer .dhead .toprow{display:flex; align-items:center; gap:10px}
+#drawer .dhead h2{font-size:1.1rem; flex:1}
+#drawer .dhead button{background:var(--track); border:none; width:30px; height:30px; border-radius:50%;
+  font-size:16px; color:var(--soft); cursor:pointer}
+#drawer .dhead .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px}
+#drawer .dbody{overflow-y:auto; padding:16px 22px 34px}
+#drawer .qa{margin-bottom:18px}
+#drawer .qa .q{font-size:.78rem; color:var(--faint); font-weight:700; margin-bottom:4px;
+  text-transform:uppercase; letter-spacing:.04em}
+#drawer .qa .a{font-size:.93rem; white-space:pre-wrap; overflow-wrap:anywhere}
+#drawer .dfoot{padding:12px 22px; border-top:1px solid var(--line); font-size:.82rem; color:var(--faint)}
+#scrim{position:fixed; inset:0; z-index:99; display:none; background:rgba(18,22,36,.15)}
+#scrim.open{display:block}
+
+/* ---------- footer ---------- */
+footer{margin-top:46px; background:var(--hero); color:var(--foot-ink);
+  padding:36px 0 46px; font-size:.88rem; border-radius:42px 42px 0 0}
+footer h3{color:var(--hero-ink); margin-bottom:10px; font-size:1.05rem}
+footer p{max-width:760px; margin-bottom:8px; white-space:pre-wrap}
+:root { --hero: #6C4D92; --accent: #F28C00; --wash: #F28C001c; --page: #F4F0FA; }
+.section-head h2 { color: #F28C00; }
+body, svg text { font-family: "Public Sans", Aptos, "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="vorm v1"></div><div class="vorm v2"></div><div class="vorm v3"></div>
+  <div class="wrap">
+    <span class="kicker">Interactief dashboard</span>
+    <h1 id="reportTitle"></h1>
+    <p class="lead" id="introLead" hidden></p>
+    <div class="counters" id="counters"></div>
+  </div>
+</header>
+
+<div class="wrap overlap">
+  <div class="card leeswijzer" id="leeswijzer">
+    <h3>Zo gebruik je dit dashboard</h3>
+    <ol>
+      <li><span class="stap">1</span><span><b>Klik op een balk</b> of op een kleur in de legenda om te filteren; alle grafieken en verhalen bewegen mee. Nog een klik zet het filter uit.</span></li>
+      <li><span class="stap">2</span><span><b>Sleep over een lijn met stippen</b> om een groep te selecteren. Klik op een lege plek om los te laten.</span></li>
+      <li><span class="stap">3</span><span><b>Elke stip is één persoon.</b> Klik erop en lees het verhaal; klik nogmaals om weer los te laten.</span></li>
+      <li><span class="stap">4</span><span><b>Zoek in de verhalen</b> met het zoekveld. Grijze stippen vallen buiten je keuze, maar blijven zichtbaar.</span></li>
+    </ol>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <span class="count-pill"><span id="visN">0</span><span class="dim"> / <span id="totN">0</span> <span id="pplWord">deelnemers</span></span></span>
+    <button class="reset" id="filterBtn" aria-expanded="false">Filters ▾</button>
+    <span id="activeFilters" style="display:contents"></span>
+    <button class="reset" id="resetBtn" disabled>Filters wissen</button>
+    <button class="follow-chip" id="followChip">Je volgt één verhaal <span class="x">× stop</span></button>
+    <span class="meting-switch" id="metingSwitch"></span>
+    <span style="flex:1"></span>
+    <input type="search" id="searchBox" placeholder="Zoek in verhalen…" aria-label="Zoek in verhalen">
+  </div>
+  <div class="wrap trow2">
+    <label for="colorBy" class="tlabel">Stippen gekleurd op&nbsp;</label><select id="colorBy"></select>
+    <span class="legend" id="legend"></span>
+  </div>
+  <div class="filterpanel" id="filterPanel" hidden><div class="wrap" id="filterPanelBody"></div></div>
+</div>
+
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>
+  <div class="wrap" id="footBox">
+    <h3>Verantwoording</h3>
+    <p id="footText"></p>
+  </div>
+</footer>
+
+<div id="tooltip"></div>
+<div id="scrim"></div>
+<div id="drawer" role="dialog" aria-modal="true">
+  <div class="dhead">
+    <div class="toprow"><h2 id="drawerTitle"></h2><button id="drawerClose" aria-label="Sluiten">×</button></div>
+    <div class="tags" id="drawerTags"></div>
+  </div>
+  <div class="dbody" id="drawerBody"></div>
+  <div class="dfoot">Sluit dit paneel en volg deze persoon door alle grafieken; de stip blijft gemarkeerd.</div>
+</div>
+
+<script id="sprockler-data" type="application/json">{"title": "Toekomstfonds Jongeren: wat vertellen professionals?", "source": "Aangepaste-TESTDATA-75-fictieve-responses-professionals.xlsx", "lang": "nl", "questions": [{"id": "q0", "label": "Kun je denken aan één jongere voor wie het geld ontbrak om een belangrijke stap te zetten (verhaal)", "type": "open"}, {"id": "q1", "label": "Als je verhaal in de krant zou staan, wat zou er dan boven staan", "type": "open"}, {"id": "q2", "label": "De toon van mijn verhaal is", "type": "bipole", "poles": ["Zorgelijk", "Hoopvol"], "friendly": "Is dit een zorgelijk of een hoopvol verhaal?", "duiding": "Drieënveertig van de vijfenzeventig stippen staan links van het midden: iets meer zorgelijk dan hoopvol, maar de hele lijn is bezet en twaalf vertellers zitten juist ver aan de hoopvolle kant. Sleep over de as en lees eerst de hoopvolle verhalen, dan de zorgelijke: het verschil zit vaak niet in de jongere, maar in of er íéts geregeld kon worden."}, {"id": "q3", "label": "In hoeverre had het gebrek aan geld invloed op de begeleiding of steun die jij kon bieden", "type": "bipole", "poles": ["Geen invloed - ik kon gewoon verder", "Grote invloed - mijn begeleiding of steun haalde eigenlijk niks meer uit"], "friendly": "Wat deed het geldgebrek met jouw begeleiding?", "duiding": "Deze vraag gaat niet over de jongere maar over de hulpverlener zelf, en het antwoord is verdeeld: veertig vertellers konden gewoon verder, vijfendertig zeggen dat hun begeleiding er eigenlijk niets meer aan kon doen, en tweeëntwintig van hen staan ver aan die kant. Voor bijna een op de drie is geldgebrek dus niet de achtergrond van het werk maar de bodem eronder."}, {"id": "q4", "label": "Wat zou voor deze jongere op dit moment het meeste verschil maken", "type": "tripole", "poles": ["Meer financiële steun", "Meer steun van familie en vrienden", "Meer of betere begeleiding"], "friendly": "Wat zou nú het meeste verschil maken?", "duiding": "Zeventig van de vijfenzeventig stippen liggen het dichtst bij de hoek geld, ver van familie en vrienden (1) en van meer begeleiding (4). Dat is te verwachten bij een vragenlijst die om een geldverhaal vraagt: houd er bij de duiding rekening mee dat de vraagstelling deze uitslag deels zelf maakt."}, {"id": "q5", "label": "Stel dat er geen geld komt voor wat deze jongere nodig heeft", "type": "bipole", "poles": ["Deze jongere redt zich ook zonder", "Deze jongere loopt dan vast"], "n_not_applicable": 0, "friendly": "En als er geen geld komt?", "duiding": "Zesendertig vertellers verwachten dat hun jongere zonder geld vastloopt, negenendertig denken dat het ook zonder wel redt: de lijn is helemaal bezet en niemand vindt dit een makkelijke vraag. Kruis hem met de bedragvraag hieronder: staat 'loopt dan vast' vooral bij de grote bedragen, of net zo goed bij de kleine?"}, {"id": "q6", "label": "Als er geld nodig is: waar zou dat het beste aan besteed kunnen worden", "type": "open", "friendly": "Waar zou het geld aan besteed moeten worden?", "duiding": "Zeventig concrete bestedingen, en ze zijn opvallend klein en praktisch: schoolkosten, een borg, vervoer, een laptop. Dit is het materiaal waarmee een fonds zijn eigen categorieën kan opstellen in plaats van ze vooraf te bedenken."}, {"id": "q7", "label": "Zou het gaan om een eenmalige uitgave, of om steun over langere tijd", "type": "singlechoice", "options": ["Eenmalig", "Kortdurend, korter dan een jaar", "Langdurig, een jaar of langer", "Weet ik niet"], "friendly": "Eenmalig of steun over langere tijd?", "duiding": "Achtenveertig van de vijfenzeventig noemen het eenmalig, tien langdurig. Een fonds dat vooral eenmalige bedragen uitkeert past dus bij het merendeel van deze verhalen, maar de tien langdurige gevallen zijn waarschijnlijk de zwaarste."}, {"id": "q8", "label": "Welk totaalbedrag zou het verschil kunnen maken voor deze jongere", "type": "singlechoice", "options": ["tot € 500", "€ 500 tot € 2.000", "€ 2.000 tot € 5.000", "€ 5.000 tot € 10.000", "meer dan € 10.000", "Weet ik niet"], "friendly": "Welk bedrag zou het verschil maken?", "duiding": "Drieëndertig van de vijfenzeventig schattingen blijven onder de tweeduizend euro en maar vijf gaan boven de tienduizend. Acht vertellers weten het niet, en dat is zelf een bevinding: de bedragvraag vraagt om een schatting die niet iedereen kan maken."}, {"id": "q9", "label": "Hoe oud is de jongere uit jouw verhaal", "type": "singlechoice", "options": ["Jonger dan 16 jaar", "16 of 17 jaar", "18 jaar", "19 tot en met 23 jaar", "Ouder dan 23 jaar"], "profile": true, "friendly": "Hoe oud is deze jongere?", "duiding": "Zevenenvijftig van de vijfenzeventig verhalen gaan over een jongere van achttien of ouder: precies de leeftijd waarop de jeugdhulp terugtreedt en er nog geen vangnet voor in de plaats komt."}, {"id": "q10", "label": "Waar woont deze jongere op dit moment", "type": "singlechoice", "options": ["Zelfstandig, zonder begeleiding", "Zelfstandig, met begeleiding", "In een pleeggezin of gezinshuis", "In een woongroep of kleinschalige woonvoorziening", "Tijdelijk bij familie of vrienden", "Thuis bij ouders of verzorgers", "Geen vaste woonplek"], "profile": true, "friendly": "Waar woont deze jongere op dit moment?", "duiding": "Vijfenveertig van de vijfenzeventig jongeren wonen zelfstandig, ruim de helft daarvan zonder begeleiding. Drie hebben geen vaste woonplek. Een fonds dat bij vaste lasten wil helpen, kijkt hier naar de omvang van die groep."}, {"id": "q11", "label": "Wat doet deze jongere op dit moment", "type": "multiselect", "options": ["Werk", "Studie", "Stage", "Vrijwilligerswerk", "Op dit moment geen van deze"], "other": [], "friendly": "Wat doet deze jongere op dit moment?", "duiding": "Werk (43) en studie (43) komen even vaak voor, en vaak bij dezelfde jongere: dat is precies de combinatie waar geldgebrek wringt, want de bijbaan vecht dan met de studie om dezelfde uren. Acht jongeren doen op dit moment geen van deze dingen."}, {"id": "q12", "label": "Ben jij zelf de hulpverlener van deze jongere", "type": "singlechoice", "options": ["Ja, ik begeleid deze jongere en ben hulpverlener", "Nee, ik ben geen hulpverlener maar ben wel in de gelegenheid deze jongere te ondersteunen", "Nee, ik begeleid deze jongere niet zelf"], "friendly": "Ben jij zelf de hulpverlener van deze jongere?", "duiding": "Zeventig van de vijfenzeventig verhalen komen van iemand die de jongere zelf begeleidt. De verhalen zijn dus geen horen-zeggen, en dat is precies wat deze vraag moet aantonen."}, {"id": "q13", "label": "Waar werk je", "type": "singlechoice", "options": ["Levvel / Expertiseteam Overgang naar Volwassenheid", "Levvel / ambulante hulpverlening", "Levvel / pleegzorg", "Levvel / kleinschalige woonvoorziening", "Levvel / gebiedsteam", "Levvel / elders", "Buiten Levvel"], "profile": true, "friendly": "Waar werk je?", "duiding": "Het Expertiseteam Overgang naar Volwassenheid (22) en de ambulante hulpverlening (20) leveren samen meer dan de helft van de verhalen; van buiten Levvel kwamen er drie. Kijk hier als eerste bij een volgende ronde: welke teams zijn nog niet bereikt, en zou hun beeld anders zijn?"}, {"id": "q14", "label": "Wat vind je van ons idee om een fonds te starten", "type": "bipole", "poles": ["Dit fonds voegt niets toe", "Dit fonds is precies wat er nodig is"], "friendly": "Wat vind je van het idee van dit fonds?", "duiding": "Alle vijfenzeventig stippen staan rechts van het midden en zestig ervan ver naar rechts: dit is de enige vraag in het hele onderzoek waarover de vertellers het eens zijn. Het draagvlak is er dus al; de vragen die overblijven gaan over de inrichting, niet over het idee."}, {"id": "q15", "label": "Wil je je stip toelichten, of ons verder nog iets vertellen", "type": "open", "friendly": "Wil je je stip toelichten?", "duiding": "Zesenveertig van de vijfenzeventig vertellers schreven hier nog iets bij, zonder dat het hoefde. Dat is een hoge respons op een vrijwillige slotvraag, en meestal het materiaal waarin de scherpste zinnen staan."}, {"id": "q16", "label": "Waar ging het in jouw verhaal vooral over?", "type": "singlechoice", "options": ["Niet vooruit durven kijken of geen stappen durven zetten", "Overleven (bijv moeten werken ipv tijd voor studie)", "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "Geen eigen woonruimte kunnen betalen", "Onrust in het hoofd, en daarmee slechtere gezondheid", "Anders, namelijk..."], "friendly": "Waar ging het verhaal vooral over?", "duiding": "De vijf onderwerpen liggen dicht bij elkaar, met niet vooruit durven kijken (18) en overleven in plaats van tijd voor studie (17) bovenaan. Dit is ook de kleur van alle stippen in dit dashboard: klik een onderwerp aan en je ziet hoe die groep de rest van de vragen beantwoordde."}, {"id": "q17", "label": "Wat zou er in het leven van deze jongere kunnen veranderen als er financiële steun is om een toekomstplan te betalen", "type": "ranking", "options": ["Beter werk kunnen vinden", "Een talent, sport of hobby kunnen ontwikkelen", "Makkelijker eigen woonruimte vinden en zelfstandig worden", "Rondkomen zonder schulden op te bouwen", "Grotere kans om studie succesvol af te ronden"], "friendly": "Wat zou er veranderen als er geld is voor een toekomstplan?", "duiding": "Beter werk kunnen vinden (gemiddeld plek 2,8) en een studie kunnen afmaken (2,8) staan bovenaan, rondkomen zonder schulden (3,2) onderaan. Maar het opvallendste is dat de vijf opties nauwelijks van elkaar verschillen en dat élke optie zowel eerste als laatste plekken krijgt: er is geen gedeelde ranglijst, het hangt af van de jongere. Voor een fonds is dat het argument om niet vooraf één categorie te kiezen."}, {"id": "q18", "label": "Welk gender heeft de jongere uit jouw verhaal?", "type": "singlechoice", "options": ["Vrouw", "Man", "Non-binair"], "profile": true, "friendly": "Welk gender heeft deze jongere?", "duiding": "Negenendertig vrouwen, eenendertig mannen en vijf non-binaire jongeren. De verdeling is redelijk in balans, dus de verhalen gaan niet over één groep; deze vraag is vooral bedoeld als controle daarop."}], "respondents": [{"id": "82100", "answers": {"q0": "Ze zat in het tweede jaar van een mbo-opleiding verzorgende en had het net op de rit. Toen kwam de rekening voor het verplichte lespakket en de werkschoenen. Geen ouder om te vragen, geen spaargeld, en de school gaf twee weken. Ik zag haar in één gesprek terugvallen in de houding waar we een half jaar aan gewerkt hadden: schouders omhoog, alles is toch kansloos. Ze nam er nachtdiensten bij om het te betalen en kwam daarna te moe op school. Ik kon haar alleen maar helpen kiezen welke rekening ze niet betaalde.", "q1": "Twee weken om driehonderd euro te vinden", "q2": 0.6338, "q3": 0.4938, "q4": [0.7504, 0.102, 0.1476], "q5": 0.7313, "q6": "Het lespakket en de verplichte werkkleding, plus het examengeld dat later in het jaar komt. Als dat aan het begin van het schooljaar in één keer geregeld is, hoeft ze er de rest van het jaar niet meer over na te denken.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8913, "q15": "Het gaat vaak niet om grote bedragen. Het gaat erom dat ze op het verkeerde moment komen, precies als er nog geen buffer is.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [3, 2, 5, 1, 4], "q18": "Man"}}, {"id": "82103", "answers": {"q0": "Een jongen van twintig wilde de overstap maken van niveau 2 naar niveau 3. Dat betekende een jaar langer studeren en dus een jaar langer rondkomen van bijna niets. Hij rekende het met me uit aan de keukentafel en concludeerde zelf dat het niet kon. Hij is gaan werken in een distributiecentrum. Hij verdient nu meer dan ooit en zit vast in werk waar hij over vijf jaar niet meer wil zijn.", "q1": "Hij rekende zijn eigen toekomst weg", "q2": 0.3468, "q3": 0.8518, "q4": [0.5696, 0.2381, 0.1923], "q5": 0.4651, "q6": "Een aanvulling per maand tijdens het extra studiejaar, zodat hij niet naast school twintig uur hoeft te werken. Ongeveer wat hij nu misloopt aan inkomen.", "q7": "Kortdurend, korter dan een jaar", "q8": "tot € 500", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.7216, "q15": "Wat mij het meest raakte is dat hij het zelf berekende. Hij vroeg niet eens om hulp.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [4, 2, 1, 5, 3], "q18": "Man"}}, {"id": "82106", "answers": {"q0": "Pleegzoon van zeventien, wil naar de zeevaartschool. Daar hoort een uitrusting bij die de pleegouders niet konden betalen en de bijzondere bijstand niet vergoedde. We hebben het met een noodfonds van de gemeente net gered, maar dat kostte mij zes weken bellen. In die zes weken durfde hij zijn vrienden niet te vertellen dat hij was aangenomen, voor het geval het niet doorging.", "q1": "Aangenomen, maar hij durfde het niet te vertellen", "q2": 0.5903, "q3": 0.2711, "q4": [0.6322, 0.109, 0.2588], "q5": 0.5198, "q6": "De verplichte uitrusting en de eerste reiskosten. Wat mij betreft ook het aanmeldgeld, want daar valt de eerste beslissing.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie", "Stage"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.9072, "q15": "Het is niet alleen het geld. Het is dat een jongere zes weken lang niet weet of zijn plan doorgaat.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [3, 4, 1, 5, 2], "q18": "Vrouw"}}, {"id": "82109", "answers": {"q0": "Ze is negentien, woont zelfstandig en betaalt alles zelf. Ze wilde de opleiding tot doktersassistente doen. Dat kan alleen als ze minder gaat werken, en minder werken betekent de huur niet halen. We hebben drie keer gerekend en het klopte drie keer niet. Ze zei: dan doe ik het als ik vijfentwintig ben. Ik geloofde haar niet en zij zichzelf ook niet.", "q1": "Dan doe ik het als ik vijfentwintig ben", "q2": 0.2543, "q3": 0.7955, "q4": [0.7804, 0.0517, 0.1679], "q5": 0.734, "q6": "Een maandelijkse aanvulling gedurende de opleiding, zodat huur en studie naast elkaar kunnen bestaan. Bij haar zou vierhonderd euro per maand het verschil zijn.", "q7": "Langdurig, een jaar of langer", "q8": "€ 2.000 tot € 5.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7133, "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [3, 1, 2, 4, 5], "q18": "Vrouw"}}, {"id": "82112", "answers": {"q0": "Achttien jaar, woont bij ons in de groep. Hij is dyslectisch en heeft een laptop met voorleessoftware nodig. Aanvraag afgewezen, want de school heeft computerlokalen. Alleen zijn die dicht om zes uur en werkt hij het beste 's avonds. Hij is drie maanden achterop geraakt op zijn opdrachten en heeft toen zelf gezegd dat hij het niveau niet aankon. Dat is niet waar; hij kon de software niet aan.", "q1": "Niet het niveau, de software", "q2": 0.7013, "q3": 0.7923, "q4": [0.6402, 0.0913, 0.2685], "q5": 0.6974, "q6": "Een laptop met de juiste software en een licentie voor de duur van de opleiding.", "q7": "Kortdurend, korter dan een jaar", "q8": "Weet ik niet", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.9976, "q15": "Wat mij stoort is dat de afwijzing formeel klopte.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [3, 4, 1, 2, 5], "q18": "Man"}}, {"id": "82115", "answers": {"q0": "Eenentwintig, hbo social work, eerste in haar familie die studeert. Ze redde het financieel net, tot haar laptop stukging in de tentamenweek. Ze heeft er twee weken over gedaan om het te vertellen, want ze schaamde zich. In die twee weken heeft ze twee deadlines gemist. Uiteindelijk heeft een medestudent haar een oude laptop geleend.", "q1": "Twee weken stilte om een kapotte laptop", "q2": 0.1113, "q3": 0.231, "q4": [0.4362, 0.2889, 0.2749], "q5": 0.6605, "q6": "Een vervangende laptop, en eigenlijk een potje voor als er iets kapotgaat. Het is nooit gepland.", "q7": "Eenmalig", "q8": "tot € 500", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.7396, "q15": "De schaamte kostte meer dan de laptop.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [1, 4, 2, 5, 3], "q18": "Non-binair"}}, {"id": "82118", "answers": {"q2": 0.6051, "q3": 0.0897, "q4": [0.8078, 0.0854, 0.1068], "q5": 0.4029, "q7": "Langdurig, een jaar of langer", "q8": "€ 5.000 tot € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7386, "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [4, 2, 3, 5, 1], "q18": "Man"}, "consent": false}, {"id": "82121", "answers": {"q0": "Zestien, pleeggezin, uitzonderlijk goed in wiskunde. De school adviseerde een verrijkingstraject buiten school. Kosten: zeshonderd euro per jaar. De pleegvergoeding dekt dat niet en de pleegouders hebben nog twee eigen kinderen. Het is niet doorgegaan. Ze zit nu op de gewone havo en verveelt zich, en verveling gaat bij haar snel over in spijbelen.", "q1": "Te goed voor het aanbod, te arm voor de rest", "q2": 0.2927, "q3": 0.1254, "q4": [0.5553, 0.2091, 0.2356], "q5": 0.496, "q6": "Het verrijkingstraject en het vervoer ernaartoe.", "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.8651, "q15": "Talent kost geld. Dat wordt zelden zo benoemd.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [2, 1, 3, 4, 5], "q18": "Vrouw"}}, {"id": "82124", "answers": {"q0": "Tweeëntwintig, geen diploma, wil de opleiding tot heftruckchauffeur en dan het vrachtwagenrijbewijs. Dat is een route waar hij zelf enthousiast van wordt, en dat is bij hem zeldzaam. De opleiding kost bij elkaar ruim drieduizend euro. Het UWV wil pas iets doen als hij een werkgever heeft, en een werkgever wil hem pas als hij het papiertje heeft. Hij slaapt afwisselend bij zijn zus en bij een vriend en is de laatste maanden weer somberder geworden.", "q1": "Eerst het papiertje, eerst de baan", "q2": 0.1722, "q3": 0.9147, "q4": [0.7421, 0.1082, 0.1497], "q5": 0.1766, "q6": "De opleiding en het rijbewijs, in één keer betaald, zodat de kip-en-eisituatie doorbroken wordt.", "q7": "Eenmalig", "q8": "Weet ik niet", "q9": "19 tot en met 23 jaar", "q10": "Tijdelijk bij familie of vrienden", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / gebiedsteam", "q14": 0.8269, "q15": "Deze jongen valt precies tussen alle regelingen door.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [5, 3, 1, 4, 2], "q18": "Vrouw"}}, {"id": "82127", "answers": {"q0": "Achttien, woont thuis in een gezin waar het krap is. Ze had driehonderd euro nodig voor de introductieweek en de studieboeken van het eerste blok. Haar moeder schaamde zich zo dat ze het niet bij ons durfde te melden; ik hoorde het van de mentor. We hebben het opgelost via de stichting Leergeld, maar de aanvraag duurde zes weken en de introductieweek was toen voorbij. Ze kent nu als enige niemand in haar klas.", "q1": "De introductieweek ging zonder haar door", "q2": 0.5523, "q3": 0.3539, "q4": [0.4138, 0.1631, 0.4231], "q5": 0.4577, "q6": "Zulke kleine bedragen zouden binnen een week geregeld moeten kunnen worden. Introductieweek, boeken, een ov-abonnement.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "Thuis bij ouders of verzorgers", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.7374, "q15": "Snelheid is bij ons net zo belangrijk als het bedrag.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [1, 3, 2, 4, 5], "q18": "Vrouw"}}, {"id": "82130", "answers": {"q0": "Negentien, doet de opleiding tot onderwijsassistent en loopt stage. Die stage is onbetaald, drie dagen per week. Ze werkte de andere dagen en in het weekend en is in maart ingestort. Diagnose was oververmoeidheid. Ze heeft nu een half jaar vertraging en dat kost haar meer dan de stagevergoeding waard was geweest.", "q1": "Onbetaalde stage, betaalde uitputting", "q2": 0.5555, "q3": 0.4335, "q4": [0.6302, 0.0913, 0.2785], "q5": 0.2879, "q6": "Een stagevergoeding voor de maanden dat ze niet kan werken. Ongeveer driehonderd euro per maand.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 5.000 tot € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Studie", "Stage"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7758, "q16": "Geen eigen woonruimte kunnen betalen", "q17": [5, 3, 4, 2, 1], "q18": "Vrouw"}}, {"id": "82133", "answers": {"q0": "Zeventien, woont bij ons. Hij is aangenomen op een opleiding in Rotterdam en wij zitten in Amsterdam. Reiskosten zijn er niet, want onder de achttien geen studentenreisproduct. Dat is honderdtachtig euro per maand. We hebben het eerste kwartaal uit het groepsbudget betaald en toen was het budget op. Hij is overgestapt naar een opleiding om de hoek die hij niet leuk vindt.", "q1": "De opleiding om de hoek die hij niet wilde", "q2": 0.1066, "q3": 0.985, "q4": [0.4921, 0.2369, 0.271], "q5": 0.6617, "q6": "Reiskosten tot achttien jaar. Dat is een gat waar veel jongeren in vallen.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "16 of 17 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.7411, "q15": "Dit is een systeemfout, geen individueel pech.", "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [1, 3, 4, 5, 2], "q18": "Vrouw"}}, {"id": "82136", "answers": {"q0": "Ik ben geen hulpverlener maar leraar. Een leerling van achttien sliep afwisselend bij vrienden en kwam steeds vaker te laat. Het bleek dat hij geen geld had voor de bus en soms een uur liep. Hij heeft dat drie maanden volgehouden zonder iets te zeggen. Toen we het wisten was hij al bijna van school gestuurd wegens verzuim.", "q1": "Hij liep een uur en zei niets", "q2": 0.2114, "q3": 0.8425, "q4": [0.5676, 0.2316, 0.2008], "q5": 0.2014, "q6": "Een ov-kaart en een klein leefgeld. Dat is alles.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "Tijdelijk bij familie of vrienden", "q11": ["Studie"], "q12": "Nee, ik ben geen hulpverlener maar ben wel in de gelegenheid deze jongere te ondersteunen", "q13": "Buiten Levvel", "q14": 0.9468, "q15": "Verzuim is bij ons vaker een geldprobleem dan een motivatieprobleem.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [2, 3, 5, 1, 4], "q18": "Vrouw"}}, {"id": "82139", "answers": {"q0": "Twintig, doet het eigenlijk best goed. Ze wilde een extra certificaat halen naast haar opleiding om straks meer kans te maken. Dat kostte achthonderd euro. Ze heeft ervoor gespaard en het gered, maar het heeft haar een jaar gekost waarin ze niets anders deed dan werken. Ik vraag me af of dat jaar het waard was.", "q1": "Ze spaarde een jaar voor een certificaat", "q2": 0.4624, "q3": 0.9749, "q4": [0.3339, 0.2608, 0.4053], "q5": 0.278, "q6": "Cursusgeld voor certificaten die de arbeidsmarktkans vergroten.", "q7": "Kortdurend, korter dan een jaar", "q8": "Weet ik niet", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.937, "q15": "Zij redde het wel. Maar de prijs die ze betaalde was een jaar van haar leven.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [3, 5, 4, 2, 1], "q18": "Vrouw"}}, {"id": "82142", "answers": {"q0": "Eenentwintig, gestopt met haar opleiding toen ze zwanger werd, wil nu weer starten. Kinderopvang, opleiding en rondkomen tegelijk gaat niet. Ze heeft het uitgerekend en komt tweehonderdvijftig euro per maand tekort. Dat is het hele verschil tussen wel en niet studeren. Ze werkt nu in de schoonmaak en zegt dat het prima is. Dat zegt ze op de toon waarop je iets zegt wat niet prima is.", "q1": "Tweehonderdvijftig euro tussen wel en niet", "q2": 0.5495, "q3": 0.6873, "q4": [0.6886, 0.1046, 0.2068], "q5": 0.443, "q6": "Een maandelijkse aanvulling van tweehonderdvijftig tot driehonderd euro tijdens de opleiding, plus de opvangkosten die niet vergoed worden.", "q7": "Langdurig, een jaar of langer", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7232, "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [5, 1, 4, 3, 2], "q18": "Man"}}, {"id": "82145", "answers": {"q0": "Vierentwintig, uit de jeugdhulp, wil zij-instromen in het onderwijs. De aanmelding vraagt een assessment van vierhonderd euro dat je zelf voorschiet. Hij heeft geen vierhonderd euro en ook geen creditcard. Zoiets kleins hield een heel plan tegen. We hebben het geleend uit een noodpotje en hij is aangenomen. Zonder dat potje had het gesprek nooit plaatsgevonden.", "q1": "Vierhonderd euro voorschieten kan hij niet", "q2": 0.2962, "q3": 0.8648, "q4": [0.5903, 0.2201, 0.1896], "q5": 0.7411, "q6": "Voorschieten van aanmeld- en assessmentkosten. Vaak krijg je dat later terug, maar je moet het wel eerst hebben.", "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "Ouder dan 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / elders", "q14": 0.7915, "q15": "Het gaat vaak om voorschieten, niet om weggeven.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [3, 5, 4, 1, 2], "q18": "Vrouw"}}, {"id": "82148", "answers": {"q0": "Negentien, wilde aan de slag in de bouw. Het bedrijf wilde hem hebben, maar hij moest zelf zijn veiligheidsschoenen, gereedschap en het VCA-certificaat regelen. Bij elkaar ongeveer negenhonderd euro. Hij heeft het niet gered en de plek is naar iemand anders gegaan. Dat was in maart. Hij zit nog steeds thuis.", "q1": "De baan ging naar iemand met schoenen", "q2": 0.2283, "q3": 0.4096, "q4": [0.6452, 0.1248, 0.23], "q5": 0.4778, "q6": "Gereedschap, veiligheidskleding en het VCA-certificaat. Eenmalig, ongeveer duizend euro.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8565, "q15": "Hij had de baan. Dat is het wrange.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [4, 2, 3, 1, 5], "q18": "Non-binair"}}, {"id": "82151", "answers": {"q0": "Twintig, werkt via het uitzendbureau in wisselende diensten. Hij wil vast werk in de logistiek en daar is een heftruckcertificaat voor nodig. Vijfhonderd euro. Hij spaart al acht maanden en komt er niet, want elke keer als hij bijna op de helft is, gaat er iets kapot. Vorige keer zijn telefoon, de keer daarvoor de wasmachine.", "q1": "Elke keer als hij bijna op de helft is", "q2": 0.1603, "q3": 0.1895, "q4": [0.5129, 0.1884, 0.2987], "q5": 0.2257, "q6": "Het certificaat direct betalen. Sparen lukt niet als je geen buffer hebt voor wat er kapotgaat.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.9914, "q15": "Sparen veronderstelt dat er niets misgaat. Bij deze jongeren gaat er altijd iets mis.", "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [3, 1, 5, 4, 2], "q18": "Non-binair"}}, {"id": "82154", "answers": {"q0": "Achttien, loopt stage in de horeca. Voor die stage was zwart-witte kleding nodig en goede schoenen. Hij kwam in zijn sneakers en werd de eerste dag naar huis gestuurd. Hij vertelde het als een grap toen hij terugkwam in de groep, maar hij is drie dagen niet meer gegaan.", "q1": "De eerste dag naar huis gestuurd om schoenen", "q2": 0.3969, "q3": 0.1439, "q4": [0.5353, 0.186, 0.2787], "q5": 0.8501, "q6": "Werkkleding voor stages. Zelden meer dan tweehonderd euro, maar het bepaalt of iemand de eerste week doorkomt.", "q7": "Eenmalig", "q8": "meer dan € 10.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Stage"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.931, "q15": "Hij maakte er een grap van. Zo gaat het meestal.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [1, 4, 3, 2, 5], "q18": "Man"}}, {"id": "82157", "answers": {"q0": "Tweeëntwintig, werkt als kok in een restaurant twintig kilometer verderop. Zonder auto haalt hij de laatste bus niet en moet hij om elf uur weg terwijl de keuken tot één uur draait. Hij mag daardoor alleen de vroege diensten doen en verdient de helft. Een tweedehands auto kost hem drieduizend euro inclusief verzekering, en dat is precies wat hij niet kan sparen op zijn halve inkomen.", "q1": "De laatste bus bepaalt zijn salaris", "q2": 0.4449, "q3": 0.1193, "q4": [0.6301, 0.1293, 0.2406], "q5": 0.7246, "q6": "Een tweedehands auto of een scooter, inclusief verzekering en het eerste jaar wegenbelasting.", "q7": "Eenmalig", "q8": "tot € 500", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.9401, "q15": "Vervoer is bij ons de meest onderschatte kostenpost.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [5, 2, 4, 1, 3], "q18": "Man"}}, {"id": "82160", "answers": {"q0": "Twintig, heeft werk gevonden en houdt het niet vol. Elke keer stopt hij na zes weken. Dat ligt niet aan geld; hij verdient genoeg. Het gaat over hoe hij reageert als een leidinggevende hem corrigeert. Ik noem hem hier omdat ik het belangrijk vind dat het fonds niet denkt dat geld alles is. Bij hem zou geld niets veranderen en betere begeleiding alles.", "q1": "Bij hem zou geld niets veranderen", "q2": 0.4804, "q3": 0.791, "q4": [0.3167, 0.1765, 0.5068], "q5": 0.5734, "q6": "Bij deze jongere niets. Bij hem is begeleiding nodig, geen geld.", "q7": "Weet ik niet", "q8": "€ 2.000 tot € 5.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.7794, "q15": "Ik ben vóór het fonds, maar wees streng op de vraag of geld het knelpunt is. Anders wordt het een pleister op de verkeerde wond.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [1, 2, 4, 3, 5], "q18": "Man"}}, {"id": "82163", "answers": {"q0": "Achttien, net zelfstandig gaan wonen met begeleiding, kreeg een leerbaan aangeboden. Die leerbaan betaalt minder dan het uitzendwerk dat hij deed. Op papier is de leerbaan veel beter, over twee jaar heeft hij een diploma. Maar hij kan die twee jaar niet overbruggen. Hij heeft de leerbaan afgeslagen en was daar zelf verdrietig over.", "q1": "Hij sloeg zijn eigen toekomst af", "q2": 0.2919, "q3": 0.4552, "q4": [0.6257, 0.0872, 0.2871], "q5": 0.3566, "q6": "Het verschil tussen leerbaanloon en wat hij nodig heeft, twee jaar lang. Ongeveer tweehonderd euro per maand.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.9058, "q16": "Anders, namelijk...", "q17": [5, 2, 1, 4, 3], "q18": "Man"}}, {"id": "82166", "answers": {"q2": 0.6337, "q3": 0.0834, "q4": [0.6771, 0.1751, 0.1478], "q5": 0.166, "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "Ouder dan 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / gebiedsteam", "q14": 0.8897, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [1, 2, 5, 4, 3], "q18": "Vrouw"}, "consent": false}, {"id": "82169", "answers": {"q0": "Eenentwintig, geen vaste woonplek, werkt in de schoonmaak in de vroege ochtend. Hij slaapt op wisselende plekken en kan zich niet altijd wassen voordat hij naar het werk gaat. Dat wordt gezien als slordigheid en hij is twee keer op gesprek geroepen. Hij heeft niet uitgelegd waarom, want dan zou hij moeten zeggen dat hij dakloos is.", "q1": "Twee keer op gesprek, en hij zei niets", "q2": 0.315, "q3": 0.2647, "q4": [0.5702, 0.2515, 0.1783], "q5": 0.1679, "q6": "Een kamer voor drie maanden, zodat hij zich kan wassen en zijn baan houdt. Werk en wonen zitten bij hem aan elkaar vast.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Geen vaste woonplek", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / elders", "q14": 0.7981, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [4, 2, 5, 1, 3], "q18": "Man"}}, {"id": "82172", "answers": {"q0": "Ik begeleid haar niet zelf maar ken haar via het pleeggezin. Zeventien, bijbaan in een supermarkt, wilde solliciteren bij een kapsalon voor een leerplek. Ze had geen nette kleding voor het gesprek en heeft het gesprek afgezegd met een smoes over ziek zijn. Dat is nu drie maanden geleden.", "q1": "Ze zegde af met een smoes", "q2": 0.3651, "q3": 0.1376, "q4": [0.5136, 0.2246, 0.2618], "q5": 0.1421, "q6": "Kleding voor sollicitatiegesprekken. Het klinkt klein en dat is het niet.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Werk", "Studie"], "q12": "Nee, ik begeleid deze jongere niet zelf", "q13": "Levvel / pleegzorg", "q14": 0.7161, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [1, 4, 2, 5, 3], "q18": "Vrouw"}}, {"id": "82175", "answers": {"q0": "Twintig, werkt fulltime en wil daarnaast een BBL-traject beginnen. De werkgever wil meebetalen maar niet alles; er blijft vijftienhonderd euro over. Hij heeft dat niet en hij heeft ook geen ouders die het kunnen voorschieten. De werkgever begreep niet waarom hij aarzelde en dacht dat hij niet gemotiveerd was.", "q1": "De werkgever dacht dat hij niet wilde", "q2": 0.557, "q3": 0.9489, "q4": [0.642, 0.1802, 0.1778], "q5": 0.4349, "q6": "Het eigen deel van de opleidingskosten bij een BBL-traject.", "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.9079, "q15": "Geldgebrek wordt vaak gelezen als gebrek aan motivatie. Dat is een dure vergissing.", "q16": "Anders, namelijk...", "q17": [4, 5, 2, 1, 3], "q18": "Vrouw"}}, {"id": "82178", "answers": {"q0": "Achttien, thuiswonend, wilde stage lopen bij een festivalorganisatie in een andere stad. Reis- en verblijfkosten waren tweehonderd euro. Haar oma heeft het uiteindelijk betaald. Het is goed gekomen, maar ik moest wel drie gesprekken voeren voor iemand in de familie het geld op tafel legde, en zij moest die drie gesprekken afwachten.", "q1": "Wachten tot iemand in de familie het betaalt", "q2": 0.7797, "q3": 0.3312, "q4": [0.3061, 0.4016, 0.2923], "q5": 0.1564, "q6": "Reis- en verblijfkosten bij een stage buiten de eigen stad.", "q7": "Eenmalig", "q8": "Weet ik niet", "q9": "18 jaar", "q10": "Thuis bij ouders of verzorgers", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8794, "q15": "Sommige jongeren hebben een oma. Onze jongeren hebben vaak niemand.", "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [5, 4, 1, 2, 3], "q18": "Man"}}, {"id": "82181", "answers": {"q0": "Negentien, wil de zorg in en heeft een VOG nodig plus een basisopleiding helpende. Kosten bij elkaar tweeduizend euro. Ze had een werkgever die op haar wachtte. Drie maanden later was de vacature weg. Ze is nu boos op zichzelf en zegt dat het altijd zo gaat, dat het altijd op het laatste moment misgaat. Daar heeft ze op basis van haar leven gelijk in.", "q1": "Het gaat altijd op het laatste moment mis", "q2": 0.103, "q3": 0.1786, "q4": [0.7321, 0.0855, 0.1824], "q5": 0.1279, "q6": "De basisopleiding en de bijkomende kosten, in één keer, binnen twee weken.", "q7": "Eenmalig", "q8": "tot € 500", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8996, "q15": "Snelheid van beslissen is bij ons cruciaal. Een vacature wacht niet op een aanvraagprocedure.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [1, 3, 5, 2, 4], "q18": "Man"}}, {"id": "82184", "answers": {"q0": "Zestien, pleegzorg, zit op voetbal en is goed genoeg voor de selectie. De selectie kost meer contributie, andere tenues en veel meer reizen. De pleegouders hebben gezegd dat het niet kan. Hij is gestopt met voetbal. Dat was de enige plek waar hij een keer per week gewoon een jongen van zestien was.", "q1": "Hij stopte met de enige plek waar hij gewoon zestien was", "q2": 0.2121, "q3": 0.3053, "q4": [0.5856, 0.2559, 0.1585], "q5": 0.535, "q6": "Contributie, tenue en reiskosten voor een sport op selectieniveau. Dat is over een jaar ongeveer duizend euro.", "q7": "Langdurig, een jaar of langer", "q8": "€ 5.000 tot € 10.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.7446, "q15": "Sport is bij onze jongeren geen luxe. Het is vaak het enige structurele gezonde in hun week.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [2, 3, 4, 5, 1], "q18": "Man"}}, {"id": "82187", "answers": {"q0": "Achttien, woont in de groep, maakt muziek. Hij heeft echt talent en is aangenomen voor een vooropleiding aan het conservatorium. Daar hoort een eigen instrument bij. Het instrument dat hij gebruikt is van de groep en mag niet mee. We hebben het niet rondgekregen en hij heeft de plek laten schieten. Hij heeft daarna twee maanden nauwelijks gepraat.", "q1": "De plek op het conservatorium ging niet door", "q2": 0.7977, "q3": 0.7109, "q4": [0.5622, 0.1851, 0.2527], "q5": 0.4042, "q6": "Een eigen instrument. Dat is bij hem tweeduizend euro en het is precies het verschil.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.9231, "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [5, 4, 3, 1, 2], "q18": "Vrouw"}}, {"id": "82190", "answers": {"q0": "Zeventien, thuiswonend, danst. Ze mocht mee naar een landelijk optreden maar de bus en het kostuum kostten honderdvijftig euro. Ze heeft gezegd dat ze geen zin had. Haar docent geloofde dat en heeft haar daarna niet meer gevraagd. Ik hoorde het verhaal pas maanden later van haarzelf.", "q1": "Ze zei dat ze geen zin had", "q2": 0.4932, "q3": 0.4287, "q4": [0.4548, 0.3462, 0.199], "q5": 0.7958, "q6": "Kleine bedragen voor meedoen: uitjes, kostuums, vervoer.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 2.000 tot € 5.000", "q9": "16 of 17 jaar", "q10": "Thuis bij ouders of verzorgers", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / gebiedsteam", "q14": 0.8373, "q15": "Als ze nee zeggen om geld, zeggen ze meestal dat ze geen zin hebben. Daar moet je doorheen kunnen kijken.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [2, 5, 3, 4, 1], "q18": "Man"}}, {"id": "82193", "answers": {"q0": "Twintig, zelfstandig met begeleiding, tekent al jaren en is echt goed. Hij wilde een portfoliocursus doen om zich aan te melden bij een kunstacademie. Achthonderd euro. Hij vroeg het niet aan, want, zei hij, dat is toch geen echte opleiding en dus zeggen ze nee. Hij heeft de aanvraag nooit ingediend.", "q1": "Hij vroeg het niet eens aan", "q2": 0.3735, "q3": 0.4864, "q4": [0.624, 0.2084, 0.1676], "q5": 0.2308, "q6": "Cursussen en materiaal voor creatieve opleidingen. En vooral: laat zien dat het mag, want ze vragen het uit zichzelf niet.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8286, "q15": "Onze jongeren vragen niet om iets waarvan ze denken dat het niet serieus genoeg is.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [2, 4, 1, 5, 3], "q18": "Man"}}, {"id": "82196", "answers": {"q0": "Achttien, net op zichzelf. Ze wilde bij de sportschool om weer in beweging te komen na een moeilijk jaar. Vijfendertig euro per maand. Ze heeft twee maanden gedaan en toen opgezegd, want de energierekening kwam. Ze zei dat ze toch al niet sportief was.", "q1": "Vijfendertig euro per maand ging niet meer", "q2": 0.3503, "q3": 0.8952, "q4": [0.5192, 0.2655, 0.2153], "q5": 0.1321, "q6": "Een sportabonnement voor een jaar. Klein bedrag, elke maand.", "q7": "Langdurig, een jaar of langer", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.9174, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [2, 3, 5, 1, 4], "q18": "Non-binair"}}, {"id": "82199", "answers": {"q0": "Zestien, pleeggezin, wilde op zeilkamp met haar klas. Driehonderd euro. Het pleeggezin heeft het van het Jeugdfonds gekregen, maar dat kostte veel gedoe en ze wist dat er gedoe over was. Ze is gegaan en heeft het geweldig gevonden, en heeft daarna twee keer gevraagd of het geld al terugbetaald was.", "q1": "Ze ging mee en bleef zich zorgen maken", "q2": 0.104, "q3": 0.105, "q4": [0.4113, 0.3269, 0.2618], "q5": 0.3921, "q6": "Schoolkampen en uitjes, zonder dat de jongere weet hoeveel moeite het kostte.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie", "Vrijwilligerswerk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.9827, "q15": "Het is niet alleen of het geld er komt. Het is ook of ze het gedoe eromheen meekrijgen.", "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [3, 2, 4, 5, 1], "q18": "Vrouw"}}, {"id": "82202", "answers": {"q0": "Ik werk bij een buurtorganisatie, niet bij de jeugdhulp. Een jongen van negentien die bij ons vrijwilligerswerk deed, wilde zijn boksvereniging voortzetten na zijn uitstroom uit de jeugdhulp. De contributie werd eerst betaald door de instelling en dat stopte op zijn achttiende. Hij is gestopt en binnen een half jaar weer in het oude vriendengroepje beland.", "q1": "Zijn contributie stopte op zijn achttiende", "q2": 0.3609, "q3": 0.338, "q4": [0.6211, 0.1893, 0.1896], "q5": 0.7418, "q6": "Doorlopende contributie na uitstroom. Juist de dingen die stoppen op de achttiende verjaardag.", "q7": "Kortdurend, korter dan een jaar", "q8": "meer dan € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Nee, ik ben geen hulpverlener maar ben wel in de gelegenheid deze jongere te ondersteunen", "q13": "Buiten Levvel", "q14": 0.9383, "q15": "De achttiende verjaardag is bij ons een klif. Alles stopt tegelijk.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [1, 2, 4, 5, 3], "q18": "Vrouw"}}, {"id": "82205", "answers": {"q2": 0.5408, "q3": 0.2007, "q4": [0.5509, 0.2343, 0.2148], "q5": 0.722, "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.9446, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [2, 4, 5, 3, 1], "q18": "Vrouw"}, "consent": false}, {"id": "82208", "answers": {"q0": "Vijftien, pleegzorg. Ze wilde op zwemles voor haar B-diploma, want ze had alleen A. Op die leeftijd zit ze tussen de kleine kinderen en dat vond ze verschrikkelijk. Er was een volwassenengroep maar die was duurder. Het is bij A gebleven.", "q1": "Tussen de kleine kinderen of niet zwemmen", "q2": 0.7606, "q3": 0.7846, "q4": [0.5177, 0.2533, 0.229], "q5": 0.5266, "q6": "De duurdere maar passende variant. Soms is de goedkoopste optie de optie waar ze niet naartoe gaan.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "Jonger dan 16 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.7291, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [2, 3, 4, 1, 5], "q18": "Man"}}, {"id": "82211", "answers": {"q0": "Negentien, rijdt paard sinds haar twaalfde, dat is haar houvast. Ze verzorgt een paard in ruil voor lessen, maar de stal is verhuisd en nu is er reisgeld nodig dat er niet is. Ze gaat nog één keer in de twee weken. In de weken dat ze niet gaat, gaat het slechter met haar. Dat zie ik in de gesprekken direct terug.", "q1": "In de weken zonder paard gaat het slechter", "q2": 0.389, "q3": 0.5875, "q4": [0.609, 0.2058, 0.1852], "q5": 0.7653, "q6": "Reisgeld naar de stal. Vijftig euro per maand.", "q7": "Langdurig, een jaar of langer", "q8": "Weet ik niet", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.957, "q15": "Vijftig euro per maand is bij haar goedkoper dan wat de terugval ons kost.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [4, 5, 3, 1, 2], "q18": "Vrouw"}}, {"id": "82214", "answers": {"q0": "Achttien, mocht uitstromen naar een eigen kamer. Borg en eerste maand huur waren samen veertienhonderd euro. Die had hij niet en wij als instelling mogen dat niet voorschieten. De kamer is naar iemand anders gegaan en hij is nog vier maanden bij ons gebleven, in een plek die eigenlijk voor een ander kind bedoeld was.", "q1": "De borg die niemand mocht voorschieten", "q2": 0.7184, "q3": 0.5533, "q4": [0.7058, 0.135, 0.1592], "q5": 0.1625, "q6": "Borg en eerste maand huur. Dat is de meest voorkomende blokkade die ik zie.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.9619, "q15": "Het kost ons als instelling ook geld dat hij bleef. Dit is voor iedereen duurder.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [4, 1, 5, 3, 2], "q18": "Vrouw"}}, {"id": "82217", "answers": {"q0": "Negentien, eigen woning toegewezen, helemaal leeg. Geen bed, geen koelkast, geen gordijnen. Ze heeft de eerste zes weken op een matras van een vriendin geslapen en at buiten de deur omdat ze niet kon koken. Toen we eindelijk de inrichtingskosten via de gemeente rond hadden, was ze al achterop geraakt met haar huur, omdat buiten de deur eten duur is.", "q1": "Zes weken op een matras van een vriendin", "q2": 0.552, "q3": 0.2567, "q4": [0.6757, 0.1517, 0.1726], "q5": 0.8011, "q6": "Basisinrichting: bed, koelkast, kookplaat, wasmachine, gordijnen. Direct bij de sleuteloverdracht, niet zes weken later.", "q7": "Eenmalig", "q8": "meer dan € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8698, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [2, 4, 5, 3, 1], "q18": "Vrouw"}}, {"id": "82220", "answers": {"q0": "Eenentwintig, dakloos, staat op een wachtlijst die nog twee jaar duurt. Particulier huren kan alleen met drie keer de huur aan inkomen en een borg van twee maanden. Hij heeft geen van beide. Elk gesprek dat ik met hem voer gaat over dit ene ding, en ik heb er niets tegenover te zetten. Ik merk dat ik onze gesprekken ben gaan uitstellen.", "q1": "Ik ben onze gesprekken gaan uitstellen", "q2": 0.3918, "q3": 0.2299, "q4": [0.6995, 0.1597, 0.1408], "q5": 0.8187, "q6": "Borg, eerste maanden huur en eventueel een huurgarantie richting de verhuurder.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Geen vaste woonplek", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / gebiedsteam", "q14": 0.9805, "q15": "Als begeleider heb je niets in handen. Dat vreet aan mij ook.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [2, 4, 1, 3, 5], "q18": "Vrouw"}}, {"id": "82223", "answers": {"q0": "Vierentwintig, slaapt bij zijn broer op de bank, werkt fulltime. Hij heeft genoeg inkomen voor een kamer maar geen spaargeld voor de borg, want elke maand gaat er iets vanaf. Hij zit al veertien maanden op die bank en de verhouding met zijn broer verslechtert zichtbaar.", "q1": "Veertien maanden op de bank van zijn broer", "q2": 0.8449, "q3": 0.1997, "q4": [0.6319, 0.1569, 0.2112], "q5": 0.4023, "q6": "Alleen de borg, ongeveer tweeduizend euro. Hij kan de huur daarna zelf.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "Ouder dan 23 jaar", "q10": "Tijdelijk bij familie of vrienden", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8826, "q15": "Soms is het echt maar één zetje.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [2, 1, 3, 5, 4], "q18": "Vrouw"}}, {"id": "82226", "answers": {"q0": "Achttien, net op kamers met begeleiding. De begeleide woonvorm vraagt een eigen bijdrage die van haar inkomsten afgaat. Daardoor houdt ze zo weinig over dat ze in de laatste week van de maand niet meer eet. Dat heeft ze drie maanden verzwegen. Ik kwam erachter omdat haar koelkast leeg was tijdens een huisbezoek.", "q1": "Haar koelkast was leeg en ze zei niets", "q2": 0.4995, "q3": 0.1106, "q4": [0.6056, 0.2031, 0.1913], "q5": 0.4976, "q6": "Een maandelijkse aanvulling op het leefgeld tijdens begeleid wonen. Honderd euro per maand zou al veel doen.", "q7": "Kortdurend, korter dan een jaar", "q8": "tot € 500", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8625, "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [3, 1, 4, 5, 2], "q18": "Man"}}, {"id": "82229", "answers": {"q2": 0.3972, "q3": 0.5628, "q4": [0.6535, 0.2197, 0.1268], "q5": 0.7678, "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.7133, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [3, 1, 2, 5, 4], "q18": "Vrouw"}, "consent": false}, {"id": "82232", "answers": {"q0": "Achttien, pleegzorg loopt af. Het pleeggezin wil haar graag houden maar de pleegvergoeding stopt en zij hebben het zelf niet breed. Het is nu een gesprek geworden over of ze kan blijven, terwijl het over haar toekomst zou moeten gaan. Zij hoort dat gesprek en trekt haar eigen conclusies.", "q1": "Het gesprek ging over geld, zij hoorde iets anders", "q2": 0.3298, "q3": 0.073, "q4": [0.4826, 0.3263, 0.1911], "q5": 0.5774, "q6": "Een doorlopende bijdrage aan pleeggezinnen na de achttiende, zodat blijven een keuze is en geen kwestie van kunnen.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.9829, "q15": "Zij denkt nu dat ze te duur is. Dat krijg je er niet zomaar uit.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [2, 4, 3, 5, 1], "q18": "Vrouw"}}, {"id": "82235", "answers": {"q0": "Negentien, studeert en woont met begeleiding. Ze kan doorstromen naar een zelfstandige woning maar dan vervalt haar begeleidingsindicatie en moet ze alles zelf betalen. Op papier is dat een stap vooruit, in de praktijk kan ze het net niet dragen. Ze heeft de doorstroom afgehouden en zit nu een jaar langer op een plek waar ze eigenlijk klaar mee is.", "q1": "Vooruit gaan kon ze zich niet veroorloven", "q2": 0.2323, "q3": 0.6936, "q4": [0.6663, 0.1355, 0.1982], "q5": 0.1472, "q6": "Een overbruggingsbijdrage in het eerste jaar zelfstandig wonen. Dat eerste jaar is waar het misgaat.", "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8871, "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [2, 5, 4, 3, 1], "q18": "Vrouw"}}, {"id": "82238", "answers": {"q0": "Achttien geworden en dezelfde week uit de opvang gezet, want de jeugdhulpindicatie liep af. Hij heeft twee nachten buiten geslapen. Dat is letterlijk gebeurd op de dag dat hij volwassen werd. We hebben daarna een noodplek gevonden, maar zijn vertrouwen in instanties is die twee nachten kwijtgeraakt en nooit meer teruggekomen.", "q1": "Volwassen geworden en dezelfde week buiten geslapen", "q2": 0.2735, "q3": 0.9537, "q4": [0.7374, 0.1244, 0.1382], "q5": 0.7979, "q6": "Overbruggingsgeld voor de eerste maanden na de achttiende: verblijf, eten, vervoer. Zodat er geen gat valt.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "Geen vaste woonplek", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / gebiedsteam", "q14": 0.7556, "q15": "Wat ik het ergst vind is dat wij dit zagen aankomen en er niets tegenover hadden.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [3, 4, 2, 5, 1], "q18": "Vrouw"}}, {"id": "82241", "answers": {"q0": "Twintig, eigen woning, redt zich verder prima. Hij had een wasmachine nodig en heeft die op afbetaling gekocht bij een postorderbedrijf. Rente van veertien procent. Hij betaalt nu twee keer de prijs. Vierhonderd euro contant had hem achthonderd euro gescheeld.", "q1": "Vierhonderd euro nu of achthonderd euro later", "q2": 0.1596, "q3": 0.2443, "q4": [0.4719, 0.292, 0.2361], "q5": 0.504, "q6": "Grote huishoudelijke apparaten contant, in plaats van dat ze het op afbetaling kopen.", "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.9878, "q15": "Arm zijn is duur. Dat zien we hier elke week.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [2, 3, 5, 4, 1], "q18": "Vrouw"}}, {"id": "82244", "answers": {"q0": "Eenentwintig, eigen plek, moest verhuizen omdat het contract afliep. Verhuiskosten, nieuwe borg, weer inrichtingskosten. Bij elkaar tweeduizend euro voor precies dezelfde situatie als daarvoor. Ze is er niet vooruit op gegaan, alleen armer geworden.", "q1": "Verhuizen zonder vooruitgang", "q2": 0.7633, "q3": 0.7703, "q4": [0.667, 0.1855, 0.1475], "q5": 0.7203, "q6": "Verhuiskosten en een tweede borg als het contract afloopt buiten hun schuld.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / elders", "q14": 0.8102, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [1, 3, 4, 2, 5], "q18": "Vrouw"}}, {"id": "82247", "answers": {"q0": "Vierentwintig, woont zelfstandig zonder begeleiding en houdt het net vol. Ze heeft een chronische aandoening en het eigen risico gaat er elk jaar in januari in één keer af. Elke januari is bij haar de maand van de terugval. Dat is nu drie jaar op rij zo.", "q1": "Elke januari dezelfde terugval", "q2": 0.8428, "q3": 0.5256, "q4": [0.5572, 0.2542, 0.1886], "q5": 0.8099, "q6": "Het eigen risico, jaarlijks. Bij haar is dat het verschil tussen een goed en een slecht jaar.", "q7": "Langdurig, een jaar of langer", "q8": "€ 2.000 tot € 5.000", "q9": "Ouder dan 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.9253, "q15": "Voorspelbare kosten die toch elk jaar opnieuw omvallen, daar zou een fonds voor kunnen zijn.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [1, 5, 2, 3, 4], "q18": "Non-binair"}}, {"id": "82250", "answers": {"q0": "Ik ben geen hulpverlener maar coördinator bij een woonproject. Een jongen van achttien kon bij ons een plek krijgen maar moest zelf zijn kamer opknappen; verf, een vloer, een lamp. Ongeveer vijfhonderd euro. Hij is er drie weken gaan wonen zonder vloer en met één lamp op de grond. Dat doet iets met hoe je je eigen plek beleeft.", "q1": "Drie weken zonder vloer", "q2": 0.5225, "q3": 0.5608, "q4": [0.5611, 0.2419, 0.197], "q5": 0.1141, "q6": "Opknapkosten bij een eerste eigen kamer.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "Tijdelijk bij familie of vrienden", "q11": ["Werk", "Studie"], "q12": "Nee, ik ben geen hulpverlener maar ben wel in de gelegenheid deze jongere te ondersteunen", "q13": "Buiten Levvel", "q14": 0.9998, "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [2, 5, 1, 4, 3], "q18": "Man"}}, {"id": "82253", "answers": {"q0": "Twintig, uitstroom gepland over twee maanden, maar er is een oude huurschuld van elfhonderd euro bij een woningcorporatie. Zolang die openstaat, geen woning bij welke corporatie dan ook in de regio. Die schuld is ontstaan toen hij zestien was en zijn moeder de huur niet betaalde. Hij betaalt nu voor een beslissing die hij niet nam.", "q1": "Hij betaalt voor een schuld uit zijn zestiende", "q2": 0.1855, "q3": 0.0734, "q4": [0.6851, 0.1376, 0.1773], "q5": 0.609, "q6": "Aflossen van de oude huurschuld. Zonder dat komt hij nergens binnen.", "q7": "Eenmalig", "q8": "Weet ik niet", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.753, "q15": "Schulden die van thuis meekomen, blokkeren de hele start.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [1, 4, 2, 3, 5], "q18": "Man"}}, {"id": "82256", "answers": {"q0": "Negentien, drieduizend euro schuld opgebouwd door een telefoonabonnement en een boete die opliep. Ze werkt fulltime en houdt na de aflossingen honderdvijftig euro per maand over. Ze is doodmoe en heeft geen enkel perspectief op iets anders. In onze gesprekken kan ze niet over volgend jaar praten; ze kan alleen over deze maand praten.", "q1": "Ze kan alleen over deze maand praten", "q2": 0.7675, "q3": 0.0094, "q4": [0.8327, 0.0527, 0.1146], "q5": 0.3624, "q6": "De schuld in één keer aflossen en dan een aflossingsafspraak met het fonds die wél haalbaar is. Of, eerlijker: kwijtschelden.", "q7": "Eenmalig", "q8": "tot € 500", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8325, "q15": "Zolang alles opgaat aan schulden, bestaat de toekomst niet als gespreksonderwerp.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [5, 3, 1, 4, 2], "q18": "Vrouw"}}, {"id": "82259", "answers": {"q0": "Achttien, net achttien, en meteen zorgpremie, eigen risico, telefoon, abonnementen. Niemand had haar verteld dat dat allemaal op dezelfde dag begint. Binnen vier maanden had ze achthonderd euro achterstand. Dat is geen onverantwoordelijkheid, dat is een systeem dat op je verjaardag aangaat.", "q1": "Alles begint op je achttiende verjaardag", "q2": 0.252, "q3": 0.587, "q4": [0.7919, 0.0972, 0.1109], "q5": 0.7915, "q6": "De eerste zes maanden na de achttiende de vaste lasten dekken, terwijl ze het leert.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 2.000 tot € 5.000", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8457, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [5, 4, 3, 2, 1], "q18": "Vrouw"}}, {"id": "82262", "answers": {"q0": "Twintig, zit in de schuldhulpverlening en dat loopt drie jaar. In die drie jaar mag hij niet studeren, want dan daalt zijn inkomen en dan klapt de regeling. Drie jaar van zijn leven staat stil terwijl hij precies weet wat hij wil doen. Hij is nu twintig en klaar als hij drieëntwintig is.", "q1": "Drie jaar stilstaan omdat studeren niet mag", "q2": 0.8293, "q3": 0.9035, "q4": [0.688, 0.0973, 0.2147], "q5": 0.1612, "q6": "Een aanvulling zodat studeren binnen een schuldregeling wél kan, of het afkopen van het resterende deel.", "q7": "Langdurig, een jaar of langer", "q8": "tot € 500", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8266, "q15": "De schuldhulpverlening en de opleiding bijten elkaar. Daar zit ruimte voor een fonds.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [4, 3, 1, 5, 2], "q18": "Vrouw"}}, {"id": "82265", "answers": {"q0": "Negentien, werkt in de horeca met wisselende uren. De ene maand houdt ze genoeg over, de andere maand niets. Toeslagen worden daardoor teruggevorderd en dat komt altijd achteraf. Ze heeft nu een terugvordering van elfhonderd euro voor een jaar waarin ze dacht dat het goed ging.", "q1": "De terugvordering kwam een jaar later", "q2": 0.5025, "q3": 0.0725, "q4": [0.6706, 0.1078, 0.2216], "q5": 0.8081, "q6": "Terugvorderingen die ontstaan door wisselende inkomsten. Dat is precies het onvoorspelbare deel.", "q7": "Kortdurend, korter dan een jaar", "q8": "Weet ik niet", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8638, "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [2, 4, 1, 3, 5], "q18": "Man"}}, {"id": "82268", "answers": {"q0": "Achttien, woont bij ons, heeft een zorgverzekering die niet betaald is en staat nu bij het CAK. Dat betekent een hogere premie en een boete, precies bij de jongere die het al niet kon betalen. Hij snapt er niets van en ik kan het niet uitleggen zonder het systeem belachelijk te maken.", "q1": "Duurder gemaakt omdat je het niet kon betalen", "q2": 0.3084, "q3": 0.467, "q4": [0.704, 0.0784, 0.2176], "q5": 0.431, "q6": "De achterstand bij de zorgverzekeraar aflossen zodat de boeteregeling stopt.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.7647, "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [1, 2, 4, 5, 3], "q18": "Man"}}, {"id": "82271", "answers": {"q0": "Twintig, redt zich financieel maar heeft geen enkele buffer. Toen zijn fiets gestolen werd, moest hij twee weken lopen naar zijn werk en kwam hij structureel te laat. Uiteindelijk hebben collega's samen een fiets voor hem gekocht. Dat vond hij vernederend.", "q1": "Zijn collega's kochten een fiets voor hem", "q2": 0.2855, "q3": 0.237, "q4": [0.4397, 0.2067, 0.3536], "q5": 0.5701, "q6": "Een noodpotje van een paar honderd euro, waar ze zelf uit kunnen putten zonder dat ze het aan iemand hoeven uit te leggen.", "q7": "Kortdurend, korter dan een jaar", "q8": "meer dan € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.9302, "q15": "De manier waarop je het geeft, doet er net zoveel toe als het bedrag.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [5, 1, 4, 3, 2], "q18": "Vrouw"}}, {"id": "82274", "answers": {"q2": 0.8673, "q3": 0.7844, "q4": [0.7212, 0.0774, 0.2014], "q5": 0.4177, "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "Ouder dan 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Op dit moment geen van deze"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / gebiedsteam", "q14": 0.7086, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [2, 3, 5, 4, 1], "q18": "Vrouw"}, "consent": false}, {"id": "82277", "answers": {"q0": "Achttien, studeert en woont zelfstandig met begeleiding. Ze heeft geen buffer en daardoor geen enkele speelruimte. Wat ik zie is dat ze nooit ja zegt tegen iets waarvan ze de kosten niet vooraf kent. Geen etentje, geen weekendje, geen spontane dingen. Ze is achttien en leeft als een boekhouder.", "q1": "Achttien en ze leeft als een boekhouder", "q2": 0.7309, "q3": 0.1769, "q4": [0.6193, 0.1702, 0.2105], "q5": 0.2228, "q6": "Een vast maandbedrag dat van haar is en waar ze zelf over beslist, ook voor leuke dingen.", "q7": "Langdurig, een jaar of langer", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8501, "q15": "Meedoen met leeftijdsgenoten zou ik echt niet vergeten in dit fonds.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [3, 4, 2, 1, 5], "q18": "Vrouw"}}, {"id": "82280", "answers": {"q0": "Eenentwintig, slaapt bij een vriend, heeft geen postadres en daardoor geen uitkering en daardoor geen inkomsten. Om een postadres te krijgen moet je ergens ingeschreven staan en dat wil zijn vriend niet, want dat kost hem toeslag. Vierhonderd euro compensatie voor die vriend zou het hele probleem oplossen.", "q1": "Vierhonderd euro voor een postadres", "q2": 0.6232, "q3": 0.8695, "q4": [0.6967, 0.1678, 0.1355], "q5": 0.219, "q6": "Compensatie voor degene die hem laat inschrijven. Klinkt raar en is de goedkoopste oplossing die ik ken.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Tijdelijk bij familie of vrienden", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / elders", "q14": 0.8803, "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [1, 4, 2, 5, 3], "q18": "Man"}}, {"id": "82283", "answers": {"q0": "Twintig, krijgt elke maand geld van familie en houdt toch niets over. Bij hem is het niet het inkomen maar het uitgeven. Meer geld heeft hem tot nu toe niet geholpen; het ging er even snel weer uit. Wat hij nodig heeft is iemand die meekijkt op zijn rekening.", "q1": "Meer geld hielp bij hem niet", "q2": 0.1932, "q3": 0.4457, "q4": [0.355, 0.221, 0.424], "q5": 0.7075, "q6": "Bij hem geen geld maar budgetbegeleiding. Anders financier je het gat.", "q7": "Weet ik niet", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8183, "q15": "Ik zou het fonds altijd koppelen aan begeleiding. Anders werkt het bij een deel van onze jongeren averechts.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [3, 2, 5, 4, 1], "q18": "Vrouw"}}, {"id": "82286", "answers": {"q0": "Zeventien, pleegzorg, heeft een bijbaan omdat ze zelf haar kleding en telefoon wil betalen en niet aan het pleeggezin wil vragen. Ze werkt twintig uur per week naast 5 vwo. Haar cijfers zijn dit jaar met een punt gedaald. Ze wil niet stoppen met werken, want dan moet ze weer vragen.", "q1": "Liever twintig uur werken dan vragen", "q2": 0.2813, "q3": 0.9238, "q4": [0.7186, 0.126, 0.1554], "q5": 0.1435, "q6": "Een eigen maandbedrag voor kleding en telefoon, waar ze niemand voor hoeft te vragen.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 500 tot € 2.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.8159, "q15": "Niet willen vragen is bij pleegkinderen bijna universeel.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [2, 1, 5, 4, 3], "q18": "Vrouw"}}, {"id": "82289", "answers": {"q0": "Negentien, studeert en heeft de energierekening zien verdubbelen. Ze zet de verwarming niet meer aan en studeert 's winters in de bibliotheek tot die sluit. Toen de bibliotheek in de kerstvakantie dicht was, heeft ze twee weken niets gedaan aan haar tentamens.", "q1": "Ze studeert in de bibliotheek tot die sluit", "q2": 0.612, "q3": 0.4072, "q4": [0.5662, 0.2027, 0.2311], "q5": 0.7344, "q6": "Een bijdrage in de energiekosten in de wintermaanden.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7574, "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [1, 2, 5, 4, 3], "q18": "Man"}}, {"id": "82292", "answers": {"q0": "Vijfentwintig, jaren geleden uit de jeugdhulp, nu een eigen gezin. Ze heeft nog steeds de schulden uit haar achttiende. Zeven jaar later betaalt ze nog af. Ik noem haar omdat ik denk dat dit fonds vooral aan de voorkant moet zitten: als je op je achttiende twaalfhonderd euro krijgt, kost dat later geen zeven jaar.", "q1": "Zeven jaar later betaalt ze nog af", "q2": 0.2785, "q3": 0.977, "q4": [0.7545, 0.1122, 0.1333], "q5": 0.3865, "q6": "Aan de voorkant investeren, op de achttiende, in plaats van achteraf saneren.", "q7": "Langdurig, een jaar of langer", "q8": "tot € 500", "q9": "Ouder dan 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8006, "q15": "Dit is ook een rekensom voor de gemeente.", "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [4, 5, 2, 3, 1], "q18": "Man"}}, {"id": "82295", "answers": {"q0": "Achttien, woont in de groep, heeft een laptop nodig voor zijn opleiding ICT. Uitgerekend ICT. Hij deed zijn opdrachten op zijn telefoon, letterlijk code typen op een telefoon, tot een docent het opmerkte. Toen was hij al een half jaar achter.", "q1": "Code typen op een telefoon", "q2": 0.3744, "q3": 0.5989, "q4": [0.7122, 0.1144, 0.1734], "q5": 0.7567, "q6": "Een laptop die past bij de opleiding. Bij ICT is dat geen tweehonderd euro maar achthonderd.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.7586, "q15": "Wij regelen vaak de goedkoopste laptop. Bij sommige opleidingen is dat weggegooid geld.", "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [2, 3, 4, 5, 1], "q18": "Vrouw"}}, {"id": "82298", "answers": {"q0": "Twintig, werkt in de thuiszorg en moet daarvoor rijden. Zonder rijbewijs geen contract. Het rijbewijs kost drieduizend euro en de werkgever betaalt niet vooruit. Ze werkt nu als schoonmaker voor minder geld, terwijl er in de zorg een tekort is en ze het graag wil.", "q1": "Er is een tekort in de zorg en zij mag niet rijden", "q2": 0.5659, "q3": 0.2609, "q4": [0.7026, 0.1567, 0.1407], "q5": 0.2246, "q6": "Het rijbewijs. Bij haar is dat de hele sleutel.", "q7": "Eenmalig", "q8": "€ 2.000 tot € 5.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.8267, "q15": "Het rijbewijs komt in bijna elk gesprek terug. Ik zou dat als aparte categorie opnemen.", "q16": "Anders, namelijk...", "q17": [5, 4, 2, 3, 1], "q18": "Man"}}, {"id": "82301", "answers": {"q0": "Zeventien, pleeggezin, fiets kapot en de stage is zes kilometer. Ze is drie weken gaan lopen en kwam elke dag twintig minuten te laat. De stagebegeleider heeft een officiële waarschuwing gegeven voordat iemand vroeg waarom.", "q1": "Een waarschuwing voordat iemand vroeg waarom", "q2": 0.2333, "q3": 0.4164, "q4": [0.6424, 0.1903, 0.1673], "q5": 0.6936, "q6": "Een fiets. Driehonderd euro en er is niets aan de hand meer.", "q7": "Eenmalig", "q8": "€ 5.000 tot € 10.000", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie", "Stage"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / pleegzorg", "q14": 0.7227, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [1, 4, 3, 2, 5], "q18": "Man"}}, {"id": "82304", "answers": {"q0": "Negentien, ov-boete van tweehonderd euro omdat ze een keer zonder saldo reisde toen ze naar een sollicitatie moest. Die boete is opgelopen naar zeshonderd euro. Ze reist nu weer zwart omdat ze het toch niet meer kan betalen. Dat is de logica van iemand zonder uitweg en ik kan er niets tegen inbrengen.", "q1": "Een boete van tweehonderd werd zeshonderd", "q2": 0.1152, "q3": 0.6654, "q4": [0.6357, 0.1688, 0.1955], "q5": 0.7111, "q6": "De boete afkopen en een ov-abonnement voor een jaar.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8758, "q16": "Onrust in het hoofd, en daarmee slechtere gezondheid", "q17": [2, 5, 4, 3, 1], "q18": "Man"}}, {"id": "82307", "answers": {"q0": "Achttien, telefoon kapot. Klinkt als niets. Alle communicatie met school, met de gemeente, met DigiD, met mij loopt via die telefoon. Hij was twee weken onbereikbaar en heeft in die twee weken een afspraak bij de gemeente gemist waardoor zijn uitkering is stopgezet.", "q1": "Twee weken onbereikbaar, uitkering stopgezet", "q2": 0.7828, "q3": 0.9827, "q4": [0.5193, 0.2393, 0.2414], "q5": 0.864, "q6": "Een telefoon en een abonnement. Dat is tegenwoordig geen luxe maar basisinfrastructuur.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "18 jaar", "q10": "Zelfstandig, met begeleiding", "q11": ["Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7256, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [4, 1, 3, 2, 5], "q18": "Man"}}, {"id": "82310", "answers": {"q0": "Twintig, werkt in een magazijn in een industriegebied waar geen bus komt na tien uur. Hij heeft een scooter nodig, ongeveer twaalfhonderd euro inclusief verzekering. Hij heeft twee keer bijna een baan verloren door te laat komen. De derde keer verliest hij hem echt.", "q1": "De derde keer verliest hij hem echt", "q2": 0.8606, "q3": 0.31, "q4": [0.6526, 0.1061, 0.2413], "q5": 0.6994, "q6": "Een scooter of e-bike inclusief verzekering en onderhoud voor een jaar.", "q7": "Eenmalig", "q8": "meer dan € 10.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / ambulante hulpverlening", "q14": 0.8015, "q16": "Overleven (bijv moeten werken ipv tijd voor studie)", "q17": [5, 2, 3, 1, 4], "q18": "Man"}}, {"id": "82313", "answers": {"q0": "Ik begeleid haar niet zelf, ik ben pleegzorgwerker van het gezin. Zestien, wilde een winterjas die niet van de kringloop kwam, één keer. Het pleeggezin vond dat overdreven. Zij ging drie weken zonder jas naar school. Dat is geen koppigheid, dat is schaamte.", "q1": "Drie weken zonder jas naar school", "q2": 0.5282, "q3": 0.9001, "q4": [0.5218, 0.2496, 0.2286], "q5": 0.3118, "q6": "Een kledingbudget waar ze zelf over gaat.", "q7": "Eenmalig", "q8": "Weet ik niet", "q9": "16 of 17 jaar", "q10": "In een pleeggezin of gezinshuis", "q11": ["Studie"], "q12": "Nee, ik begeleid deze jongere niet zelf", "q13": "Levvel / pleegzorg", "q14": 0.8676, "q15": "Meedoen zonder schaamte, dat is het echt.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [4, 3, 1, 2, 5], "q18": "Vrouw"}}, {"id": "82316", "answers": {"q0": "Achttien, kappersopleiding, moet zelf een schaar en een föhn aanschaffen van goede kwaliteit. Zeshonderd euro. Ze heeft goedkoop gereedschap gekocht en dat werkte niet goed, waardoor haar praktijkcijfers laag bleven. De docent zei dat ze het talent niet had. Het was het gereedschap.", "q1": "Het was niet haar talent, het was de schaar", "q2": 0.7126, "q3": 0.6203, "q4": [0.7112, 0.0857, 0.2031], "q5": 0.3288, "q6": "Vakgereedschap van behoorlijke kwaliteit bij de start van de opleiding.", "q7": "Kortdurend, korter dan een jaar", "q8": "€ 5.000 tot € 10.000", "q9": "18 jaar", "q10": "In een woongroep of kleinschalige woonvoorziening", "q11": ["Studie", "Stage"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / kleinschalige woonvoorziening", "q14": 0.7894, "q15": "Goedkoop kopen wordt bij ons vaak twee keer kopen.", "q16": "Niet mee kunnen doen met leeftijdsgenoten door schaamte", "q17": [5, 1, 2, 3, 4], "q18": "Vrouw"}}, {"id": "82319", "answers": {"q0": "Eenentwintig, redt zich prima, werkt en woont zelfstandig. Maar ze gaat nooit mee als collega's iets afspreken, want dat kost twintig of dertig euro en dat heeft ze niet. Ze staat daardoor buiten het informele circuit op haar werk en dat merk je bij de contractverlenging.", "q1": "Buiten het informele circuit", "q2": 0.8646, "q3": 0.6452, "q4": [0.559, 0.2262, 0.2148], "q5": 0.669, "q6": "Een bedrag per maand voor sociale dingen, zonder verantwoording.", "q7": "Eenmalig", "q8": "€ 500 tot € 2.000", "q9": "19 tot en met 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Vrijwilligerswerk"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / elders", "q14": 0.8595, "q15": "Meedoen is bij volwassen worden geen extraatje. Het is hoe je erbij hoort.", "q16": "Geen eigen woonruimte kunnen betalen", "q17": [1, 5, 4, 3, 2], "q18": "Man"}}, {"id": "82322", "answers": {"q0": "Vierentwintig, doet een deeltijdopleiding naast werk en heeft daarvoor een computer nodig die zwaardere software aankan. De hare loopt vast bij elke opdracht. Ze doet nu opdrachten in de mediatheek van school, in de avond, na een werkdag van acht uur. Ze houdt dat niet vol tot juni.", "q1": "Na acht uur werken naar de mediatheek", "q2": 0.4365, "q3": 0.8068, "q4": [0.6823, 0.1693, 0.1484], "q5": 0.226, "q6": "Een computer die de software aankan, ongeveer duizend euro.", "q7": "Eenmalig", "q8": "tot € 500", "q9": "Ouder dan 23 jaar", "q10": "Zelfstandig, zonder begeleiding", "q11": ["Werk", "Studie"], "q12": "Ja, ik begeleid deze jongere en ben hulpverlener", "q13": "Levvel / Expertiseteam Overgang naar Volwassenheid", "q14": 0.7411, "q16": "Niet vooruit durven kijken of geen stappen durven zetten", "q17": [1, 5, 4, 3, 2], "q18": "Man"}}], "intro": "Levvel werkt aan een fonds dat jongeren in de jeugdhulp helpt investeren in hun talent en hun toekomst. De vraag die daaronder ligt is simpel en lastig tegelijk: waar loopt het nu precies vast op geld, om welke bedragen gaat het, en wat verandert er in een leven als dat geld er wél is?\n\nDaarom vroegen we het aan de mensen die het van dichtbij zien. Vijfenzeventig professionals dachten aan één jongere die zij begeleiden of kort geleden begeleidden, en voor wie het geld ontbrak om een belangrijke stap te zetten. Ze schreven dat moment op, gaven hun verhaal zelf een krantenkop, en beantwoordden daarna alle vragen over díé ene jongere: wie het is, wat er nodig was, wat het geldgebrek deed met de begeleiding die zij konden bieden, en wat er zou veranderen als een fonds bijspringt.\n\nDat levert vijfenzeventig verhalen op met cijfers eromheen, in plaats van cijfers met een enkel citaat erbij. Elke stip in dit dashboard is één zo'n verhaal: klik erop en je leest wat de verteller opschreef. Klik op een balk of een kleur en het hele dashboard beweegt mee, zodat je kunt zien of de jongeren over wie het gaat elkaar ergens tegenkomen.", "footer": "Verantwoording: 75 responses op de vragenlijst voor jeugdzorgprofessionals rond het Toekomstfonds Jongeren (Levvel), uitgevraagd met Sprockler. De verhalen zijn letterlijk overgenomen; vijf vertellers gaven geen toestemming om hun tekst te delen, dus die staat hier niet, terwijl hun antwoorden op de gesloten vragen wel meetellen in de grafieken. De opgegeven mailadressen zijn uit dit bestand weggelaten. De cijfers zijn rechtstreeks uit de antwoorden berekend; de duidingsteksten zijn daarop gebaseerd en beschrijvend bedoeld, zonder statistische toetsen.\n\nProefopstelling: de responses in dit bestand zijn fictief, gemaakt om de vragenlijst te testen vóórdat hij live gaat. De vorm is echt, de uitkomsten niet.", "counters": [{"getal": 75, "label": "verhalen"}, {"getal": 19, "label": "vragen"}, {"getal": 7, "label": "teams"}], "colorBy": "q16", "stippen": {"title": "Dit zijn alle verhalen over jongeren in de jeugdzorg voor wie het geld ontbreekt om echte stappen te zetten in het leven. Elke stip is een verhaal verteld door een hulpverlener of ondersteuner.", "text": "Klik op een stip en lees het verhaal erachter, met de krantenkop die de verteller er zelf boven zette. De kleur is het onderwerp van dat verhaal; filter je ergens op, dan vervagen de stippen die buiten je keuze vallen.", "duiding": "Zeventig van de vijfenzeventig vertellers schreven een verhaal op; vijf gaven geen toestemming om hun tekst te delen, dus die staan hier niet, maar hun antwoorden op de gesloten vragen tellen wel mee in de grafieken. Wat in de verhalen terugkomt zijn kleine bedragen op het verkeerde moment: een lespakket, een borg, een fiets."}, "kopQ": "q1", "sections": [{"title": "De verhalen zelf", "text": "Elk verhaal gaat over één jongere, opgeschreven door iemand die haar of hem van dichtbij kent. Twee vragen erover vulden de vertellers zelf in: waar hun verhaal vooral over ging, en hoe het klinkt.", "qids": ["q16", "q2"]}, {"title": "Over wie gaan de verhalen?", "text": "Vier vragen over de jongere uit het verhaal. Ze bepalen ook of het fonds straks de groep bereikt die het wil bereiken.", "qids": ["q9", "q18", "q10", "q11"]}, {"title": "Wat het geldgebrek doet", "text": "Drie vragen die het probleem afbakenen: wat het doet met de jongere, wat het doet met de hulpverlener, en wat er dan het meeste zou helpen.", "qids": ["q3", "q5", "q4"]}, {"title": "Waar zou het geld naartoe gaan?", "text": "Deze drie vragen samen zijn de bouwtekening van het fonds: waaraan, hoe lang, en hoeveel.", "qids": ["q6", "q7", "q8"]}, {"title": "Wat zou er veranderen in dat leven?", "text": "De enige vraag waarin de vertellers moesten kiezen én ordenen. Dat maakt hem streng: alles kan niet tegelijk belangrijk zijn.", "qids": ["q17"]}, {"title": "Wat vinden professionals van het fonds zelf?", "text": "De laatste twee vragen gaan niet meer over de jongere maar over het idee: is dit fonds wat er nodig is?", "qids": ["q14", "q15"]}, {"title": "Wie vulden de vragenlijst in?", "text": "Twee controlevragen: kennen de vertellers de jongere echt, en waar in de organisatie zitten ze?", "qids": ["q12", "q13"]}], "storyQ": "q0"}</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById("sprockler-data").textContent);
+const SERIES = ["--s1","--s2","--s3","--s4","--s5","--s6","--s7","--s8","--s9","--s10","--s11","--s12"];
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+/* ---------- UI-teksten (nl/en, gekozen via --lang bij het bouwen) ---------- */
+const I18N = {
+  nl: {
+    kicker: "Interactief dashboard",
+    guideTitle: "Zo gebruik je dit dashboard",
+    guideSteps: [
+      "<b>Klik op een balk</b> of op een kleur in de legenda om te filteren; alle grafieken en verhalen bewegen mee. Nog een klik zet het filter uit.",
+      "<b>Sleep over een lijn met stippen</b> om een groep te selecteren. Klik op een lege plek om los te laten.",
+      "<b>Elke stip is één persoon.</b> Klik erop en lees het verhaal; klik nogmaals om weer los te laten.",
+      "<b>Zoek in de verhalen</b> met het zoekveld. Grijze stippen vallen buiten je keuze, maar blijven zichtbaar."],
+    participantsSuffix: "deelnemers",
+    reset: "Filters wissen",
+    follow: 'Je volgt één verhaal <span class="x">× stop</span>',
+    colorByLbl: "Stippen gekleurd op ",
+    legendTip: "Klik om alleen deze groep te tonen (filter)",
+    segNoAnswer: "geen antwoord op de kleurvraag",
+    searchPh: "Zoek in verhalen…",
+    footerTitle: "Verantwoording",
+    drawerFoot: "Sluit dit paneel en volg deze persoon door alle grafieken; de stip blijft gemarkeerd. Nogmaals op de stip klikken laat weer los.",
+    closeLbl: "Sluiten",
+    none: "geen",
+    counterParticipants: "deelnemers",
+    counterQuestions: "vragen",
+    counterOpen1: "open vraag", counterOpenN: "open vragen",
+    defaultFooter: (src, n) => `Bron: ${src} · ${n} deelnemers. De cijfers in dit dashboard zijn rechtstreeks berekend uit de antwoorden; ` +
+      `de duidingsteksten zijn daarop gebaseerd en beschrijvend bedoeld, zonder statistische toetsen. ` +
+      `De verhalen zijn letterlijk overgenomen. Gemaakt met sprockler-dashboard.`,
+    subAnswers: (v, a) => `${v} van ${a} antwoorden`,
+    tableBtn: "tabel", tableBtnTitle: "Wissel tabelweergave",
+    thOption: "Optie", thCount: "Aantal",
+    posHeader: (p0, p1) => `Positie (0 = ${p0}, 1 = ${p1})`,
+    barTip: (nV, vis, pct, nA) => `${nV} van ${vis} zichtbaar (${pct}%)` + (nA !== nV ? ` · totaal ${nA}` : ""),
+    clickFilter: "klik om te filteren",
+    otherPrefix: "Anders, namelijk: ",
+    bipoleAria: (p0, p1) => `Schuifvraag: ${p0} versus ${p1}`,
+    meanLbl: "gemiddelde ",
+    notApplicable: n => `${n}× “niet van toepassing”`,
+    tripoleAria: poles => `Driehoeksvraag: ${poles}`,
+    triFoot: "○ = gemiddelde van de zichtbare selectie",
+    rankAria: opts => `Rangschikvraag: ${opts}`,
+    rankFoot: "1 = hoogste prioriteit · gesorteerd op gemiddelde plek",
+    rankMean: m => `gem. ${m}`,
+    rankPos: k => `plek ${k}`,
+    rankTip: (k, n, vis) => `plek ${k}: ${n} van ${vis} zichtbaar`,
+    rankFilterLbl: (opt, k) => `${opt} op plek ${k}`,
+    thRankPos: "Plek", thRankMean: "Gemiddelde plek",
+    noStories: "Geen verhalen in de huidige selectie.",
+    drawerTitle: "Het verhaal achter deze stip",
+    drawerEmpty: "Deze deelnemer liet de open vragen leeg.",
+    dotTip: "klik en lees het verhaal",
+    insightLbl: "Wat zien we?",
+    /* per vraagtype één regel leesinstructie, zonder de naam van het vraagtype:
+       de kijker hoeft niet te weten dat iets een "meerkeuzevraag" heet, wel dat
+       de balken dan optellen tot meer dan het aantal deelnemers */
+    typeHint: {
+      singlechoice: "één antwoord per verhaal; de balken tellen samen op tot het aantal verhalen",
+      multiselect: "meerdere antwoorden per verhaal mogelijk; de balken tellen daarom op tot méér dan het aantal verhalen",
+      ranking: "iedereen zette alle opties op volgorde; de kleur in de balk is de plek die de optie kreeg, van plek 1 (belangrijkst) tot de laatste plek. De balk staat gesorteerd op de gemiddelde plek",
+      bipole: "elke stip is één verhaal, geplaatst op de lijn tussen de twee uitersten",
+      tripole: "elke stip is één verhaal, geplaatst tussen de drie hoeken; dichter bij een hoek is meer daarvan",
+      open: "wat mensen zelf schreven, letterlijk overgenomen" },
+    dotwallTitle: "Elke stip is een verhaal",
+    dotwallText: "Dit zijn ze allemaal. Klik op een stip en lees het verhaal erachter.",
+    dotwallSub: (v, t) => `${v} van ${t} verhalen in beeld`,
+    metingAll: "Alle metingen",
+    metingCompare: "Vergelijk",
+    cmpBarFoot: "Balken tonen het aandeel binnen elke meting.",
+    cmpBarTip: (label, n, tot, pct) => `${label}: ${n} van ${tot} (${pct}%)`,
+    guideStepMeting: "<b>Vergelijk metingen</b> met de knoppen in de werkbalk: bekijk één meetmoment of zet ze naast elkaar; de gemiddelde-streep per meting laat de verschuiving zien.",
+    filtersBtn: "Filters",
+    rangeWord: "selectie op de as",
+    removeFilterTitle: "Filter weghalen",
+    audioTag: "Ingesproken verhaal",
+    audioCaption: "Audio-opname",
+    mediaTitle: "Opnames en bijlagen",
+    mediaNoFile: "in de mediamap bij dit dashboard",
+    counterAudio1: "ingesproken verhaal", counterAudioN: "ingesproken verhalen",
+    noConsent: "Deze deelnemer gaf geen toestemming om het verhaal te delen. De gesloten antwoorden tellen wel mee in de grafieken."
+  },
+  en: {
+    kicker: "Interactive dashboard",
+    guideTitle: "How to use this dashboard",
+    guideSteps: [
+      "<b>Click a bar</b> or a colour in the legend to filter; every chart and story moves along. Click again to switch the filter off.",
+      "<b>Drag across a line of dots</b> to select a group. Click an empty spot to let go.",
+      "<b>Every dot is one person.</b> Click it to read the story; click again to let go.",
+      "<b>Search the stories</b> with the search box. Grey dots fall outside your choice but stay visible."],
+    participantsSuffix: "participants",
+    reset: "Clear filters",
+    follow: 'Following one story <span class="x">× stop</span>',
+    colorByLbl: "Dots coloured by ",
+    legendTip: "Click to show only this group (filter)",
+    segNoAnswer: "no answer on the colour question",
+    searchPh: "Search stories…",
+    footerTitle: "About the data",
+    drawerFoot: "Close this panel and follow this person across all charts; the dot stays highlighted. Click the dot again to let go.",
+    closeLbl: "Close",
+    none: "none",
+    counterParticipants: "participants",
+    counterQuestions: "questions",
+    counterOpen1: "open question", counterOpenN: "open questions",
+    defaultFooter: (src, n) => `Source: ${src} · ${n} participants. The figures in this dashboard are calculated directly from the responses; ` +
+      `the interpretation texts are based on them and meant as description, without statistical tests. ` +
+      `The stories are quoted verbatim. Built with sprockler-dashboard.`,
+    subAnswers: (v, a) => `${v} of ${a} answers`,
+    tableBtn: "table", tableBtnTitle: "Toggle table view",
+    thOption: "Option", thCount: "Count",
+    posHeader: (p0, p1) => `Position (0 = ${p0}, 1 = ${p1})`,
+    barTip: (nV, vis, pct, nA) => `${nV} of ${vis} visible (${pct}%)` + (nA !== nV ? ` · total ${nA}` : ""),
+    clickFilter: "click to filter",
+    otherPrefix: "Other: ",
+    bipoleAria: (p0, p1) => `Slider question: ${p0} versus ${p1}`,
+    meanLbl: "average ",
+    notApplicable: n => `${n}× “not applicable”`,
+    tripoleAria: poles => `Triangle question: ${poles}`,
+    triFoot: "○ = average of the visible selection",
+    rankAria: opts => `Ranking question: ${opts}`,
+    rankFoot: "1 = highest priority · sorted by average rank",
+    rankMean: m => `avg. ${m}`,
+    rankPos: k => `rank ${k}`,
+    rankTip: (k, n, vis) => `rank ${k}: ${n} of ${vis} visible`,
+    rankFilterLbl: (opt, k) => `${opt} at rank ${k}`,
+    thRankPos: "Rank", thRankMean: "Average rank",
+    noStories: "No stories in the current selection.",
+    drawerTitle: "The story behind this dot",
+    drawerEmpty: "This participant left the open questions blank.",
+    dotTip: "click to read the story",
+    insightLbl: "What do we see?",
+    typeHint: {
+      singlechoice: "one answer per story; the bars add up to the number of stories",
+      multiselect: "more than one answer per story is possible, so the bars add up to more than the number of stories",
+      ranking: "everyone put all options in order; the colour in the bar is the rank an option got, from rank 1 (most important) to the last. Bars are sorted by average rank",
+      bipole: "every dot is one story, placed on the line between the two extremes",
+      tripole: "every dot is one story, placed between the three corners; closer to a corner means more of that",
+      open: "what people wrote themselves, quoted verbatim" },
+    dotwallTitle: "Every dot is a story",
+    dotwallText: "Here they all are. Click a dot and read the story behind it.",
+    dotwallSub: (v, t) => `${v} of ${t} stories in view`,
+    metingAll: "All rounds",
+    metingCompare: "Compare",
+    cmpBarFoot: "Bars show the share within each round.",
+    cmpBarTip: (label, n, tot, pct) => `${label}: ${n} of ${tot} (${pct}%)`,
+    guideStepMeting: "<b>Compare rounds</b> with the toolbar buttons: view one measurement round or place them side by side; the average marker per round shows the shift.",
+    filtersBtn: "Filters",
+    rangeWord: "selection on the axis",
+    removeFilterTitle: "Remove filter",
+    audioTag: "Audio story",
+    audioCaption: "Audio recording",
+    mediaTitle: "Recordings and attachments",
+    mediaNoFile: "in the media folder next to this dashboard",
+    counterAudio1: "audio story", counterAudioN: "audio stories",
+    noConsent: "This participant did not give consent to share their story. Their closed answers do count in the charts."
+  }
+};
+const T = I18N[DATA.lang] || I18N.nl;
+document.documentElement.lang = DATA.lang || "nl";
+
+/* ---------- state ---------- */
+const state = { filters: {}, search: "", colorBy: null, hilite: null };
+let brushSuppress = false;   // net gesleept: onderdruk de klik die daarop volgt
+const R = DATA.respondents;
+const Q = DATA.questions;
+const qById = {}; Q.forEach(q => qById[q.id] = q);
+const segCandidates = Q.filter(q => q.type === "singlechoice" && q.options.length <= 12);
+/* tijdvergelijking: de metingvraag ("qm") is een gewone keuzevraag in de data,
+   maar met een speciale rol — meting-wissel in de werkbalk, geen eigen kaart */
+const QM = DATA.metingQ ? qById[DATA.metingQ] : null;
+if (segCandidates.length) {
+  const coverage = q => R.reduce((a, r) => a + (r.answers[q.id] != null ? 1 : 0), 0);
+  // standaardkleur: een inhoudelijk segment, niet het meetmoment
+  const pool = segCandidates.filter(q => !q.meting);
+  const base = pool.length ? pool : segCandidates;
+  state.colorBy = base.reduce((a, b) => coverage(b) > coverage(a) ? b : a).id;
+}
+// bewuste standaardkeuze uit de config ("kleurvraag") gaat vóór de heuristiek
+if (DATA.colorBy && qById[DATA.colorBy]) state.colorBy = DATA.colorBy;
+
+/* ---------- filtering ---------- */
+function visibleMask() {
+  const mask = new Array(R.length).fill(true);
+  for (const [qid, f] of Object.entries(state.filters)) {
+    const q = qById[qid];
+    for (let i = 0; i < R.length; i++) {
+      if (!mask[i]) continue;
+      const v = R[i].answers[qid];
+      if (f.type === "cat") {
+        if (q.type === "multiselect") {
+          if (!Array.isArray(v) || !v.some(x => f.values.has(x))) mask[i] = false;
+        } else if (v == null || !f.values.has(String(v))) mask[i] = false;
+      } else if (f.type === "range") {
+        if (typeof v !== "number" || v < f.lo || v > f.hi) mask[i] = false;
+      } else if (f.type === "rank") {
+        // v is de rij rangposities in de volgorde van q.options
+        const oi = q.options.indexOf(f.opt);
+        if (!Array.isArray(v) || v[oi] !== f.pos) mask[i] = false;
+      }
+    }
+  }
+  if (state.search) {
+    const needle = state.search.toLowerCase();
+    const openQs = Q.filter(q => q.type === "open").map(q => q.id);
+    for (let i = 0; i < R.length; i++) {
+      if (!mask[i]) continue;
+      if (!openQs.some(qid => typeof R[i].answers[qid] === "string" &&
+          R[i].answers[qid].toLowerCase().includes(needle))) mask[i] = false;
+    }
+  }
+  return mask;
+}
+
+function segIndex(i) {
+  if (!state.colorBy) return 0;
+  const q = qById[state.colorBy];
+  const k = q.options.indexOf(String(R[i].answers[state.colorBy]));
+  return k;
+}
+function colorOf(i) {
+  const k = segIndex(i);
+  return k >= 0 ? css(SERIES[k % SERIES.length]) : css("--ghost");
+}
+function segLabel(i) {
+  if (!state.colorBy) return "";
+  const v = R[i].answers[state.colorBy];
+  return v == null ? "" : String(v);
+}
+
+/* ---------- tooltip ---------- */
+const tip = document.getElementById("tooltip");
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const pad = 14;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  const r = tip.getBoundingClientRect();
+  if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - pad;
+  if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+addEventListener("scroll", hideTip, { passive: true });   // tooltip scrolt niet mee, dus weg ermee
+
+/* ---------- helpers ---------- */
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtPct = x => Math.round(x * 100) + "%";
+const svgEl = (tag, attrs) => {
+  const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs || {})) el.setAttribute(k, v);
+  return el;
+};
+/* tooltip voor een respondent-stip: alleen segment + klik-hint — geen waarden
+   (posities zeggen de kijker niets, het verhaal zit achter de klik), geen id */
+function dotTipHtml(i) {
+  const seg = segLabel(i);
+  return (seg ? `<div class="t-title">${esc(seg)}</div>` : "") +
+         `<div class="t-sub">${T.dotTip}</div>`;
+}
+
+/* ---------- hero, leeswijzer, footer ---------- */
+(function applyLang() {
+  document.querySelector(".kicker").textContent = T.kicker;
+  const lw = document.getElementById("leeswijzer");
+  if (lw) {
+    lw.querySelector("h3").textContent = T.guideTitle;
+    const steps = T.guideSteps.concat(DATA.metingQ ? [T.guideStepMeting] : []);
+    lw.querySelector("ol").innerHTML = steps.map((s, k) =>
+      `<li><span class="stap">${k + 1}</span><span>${s}</span></li>`).join("");
+  }
+  document.getElementById("pplWord").textContent = T.participantsSuffix;
+  document.getElementById("resetBtn").textContent = T.reset;
+  document.getElementById("followChip").innerHTML = T.follow;
+  document.querySelector('label[for="colorBy"]').innerHTML = T.colorByLbl.replace(/ $/, "&nbsp;");
+  const sb = document.getElementById("searchBox");
+  sb.placeholder = T.searchPh; sb.setAttribute("aria-label", T.searchPh);
+  document.querySelector("#footBox h3").textContent = T.footerTitle;
+  document.querySelector("#drawer .dfoot").textContent = T.drawerFoot;
+  document.getElementById("drawerClose").setAttribute("aria-label", T.closeLbl);
+})();
+document.getElementById("reportTitle").textContent = DATA.title;
+document.title = DATA.title;
+if (DATA.intro) {
+  const el = document.getElementById("introLead");
+  el.hidden = false; el.textContent = DATA.intro;
+}
+(function counters() {
+  const box = document.getElementById("counters");
+  let items = DATA.counters;
+  if (!items) {
+    const nOpen = Q.filter(q => q.type === "open").length;
+    const nQ = Q.filter(q => !q.meting).length;   // de metingvraag is geen inhoudsvraag
+    items = [{ getal: R.length, label: T.counterParticipants },
+             { getal: nQ, label: T.counterQuestions },
+             { getal: nOpen, label: nOpen === 1 ? T.counterOpen1 : T.counterOpenN }];
+    const nAudio = R.filter(r => (r.media || []).some(m => m.kind === "audio" && m.file)).length;
+    if (nAudio) items.push({ getal: nAudio, label: nAudio === 1 ? T.counterAudio1 : T.counterAudioN });
+  }
+  for (const it of items) {
+    const d = document.createElement("div");
+    d.className = "counter";
+    d.innerHTML = `<b>${esc(it.getal)}</b><span>${esc(it.label)}</span>`;
+    box.appendChild(d);
+  }
+})();
+if (DATA.leeswijzer === false) document.getElementById("leeswijzer").remove();
+document.getElementById("footText").textContent = DATA.footer || T.defaultFooter(DATA.source, R.length);
+
+/* ---------- zoeken (werkbalk + zoekvelden bij de verhalen-kaarten) ---------- */
+function setSearch(v) {
+  state.search = v.trim();
+  renderAll();
+}
+function syncSearchBoxes() {
+  for (const el of document.querySelectorAll('#searchBox, .story-search')) {
+    if (el !== document.activeElement && el.value.trim() !== state.search) el.value = state.search;
+  }
+}
+
+/* ---------- werkbalk ---------- */
+function renderControls() {
+  const sel = document.getElementById("colorBy");
+  sel.innerHTML = "";
+  const optNone = document.createElement("option");
+  optNone.value = ""; optNone.textContent = T.none;
+  sel.appendChild(optNone);
+  for (const q of segCandidates) {
+    const o = document.createElement("option");
+    o.value = q.id; o.textContent = q.friendly || q.label;
+    sel.appendChild(o);
+  }
+  sel.value = state.colorBy || "";
+  sel.onchange = () => { state.colorBy = sel.value || null; renderAll(); };
+  const search = document.getElementById("searchBox");
+  search.oninput = () => setSearch(search.value);
+  document.getElementById("resetBtn").onclick = () => {
+    state.filters = {}; state.search = "";
+    renderAll();
+  };
+  document.getElementById("followChip").onclick = () => { state.hilite = null; renderAll(); };
+  document.getElementById("filterBtn").onclick = () => {
+    const panel = document.getElementById("filterPanel");
+    panel.hidden = !panel.hidden;
+    renderFilterPanel(visibleMask());
+  };
+}
+
+function renderLegend(mask) {
+  const box = document.getElementById("legend");
+  box.innerHTML = "";
+  if (!state.colorBy) return;
+  const q = qById[state.colorBy];
+  const f = state.filters[q.id];
+  q.options.forEach((opt, k) => {
+    const nVis = R.reduce((a, r, i) => a + (mask[i] && String(r.answers[q.id]) === opt ? 1 : 0), 0);
+    const chip = document.createElement("span");
+    chip.className = "chip" + (f && f.values.has(opt) ? " active" : "");
+    chip.title = T.legendTip;   // legenda leest als legenda; de tooltip legt de klik uit
+    chip.innerHTML = `<span class="dot" style="background:${css(SERIES[k % SERIES.length])}"></span>` +
+                     `${esc(opt)} <span class="n">${nVis}</span>`;
+    chip.onclick = () => toggleCatFilter(q.id, opt);
+    box.appendChild(chip);
+  });
+}
+
+/* ---------- filterbediening in de werkbalk ----------
+   Drie ingangen delen dezelfde filterstate: klikken in de grafieken, het
+   uitklapbare Filters-paneel (alle keuzevragen met aanvinkbare opties), en de
+   actieve-filterchips die elke keuze zichtbaar en verwijderbaar maken. */
+function filterableQs() {
+  return Q.filter(q => !q.meting && (q.type === "singlechoice" || q.type === "multiselect")
+                       && q.options.length <= 12);
+}
+function renderActiveFilters() {
+  const box = document.getElementById("activeFilters");
+  box.innerHTML = "";
+  for (const [qid, f] of Object.entries(state.filters)) {
+    const q = qById[qid];
+    if (!q || q.meting) continue;   // de meting-wissel toont dit al
+    const lbl = f.type === "cat" ? [...f.values].join(", ")
+      : f.type === "rank" ? T.rankFilterLbl(f.opt, f.pos)
+      : (q.poles ? `${q.poles[0]} ↔ ${q.poles[1]}` : T.rangeWord);
+    const chip = document.createElement("button");
+    chip.className = "fchip";
+    chip.title = `${q.friendly || q.label} · ${T.removeFilterTitle}`;
+    chip.innerHTML = `${esc(lbl)} <span class="x">×</span>`;
+    chip.onclick = () => { delete state.filters[qid]; renderAll(); };
+    box.appendChild(chip);
+  }
+}
+function renderFilterPanel(mask) {
+  const panel = document.getElementById("filterPanel");
+  const btn = document.getElementById("filterBtn");
+  const nActive = Object.keys(state.filters).filter(qid => qById[qid] && !qById[qid].meting).length;
+  btn.textContent = T.filtersBtn + (nActive ? ` (${nActive})` : "") + (panel.hidden ? " ▾" : " ▴");
+  btn.classList.toggle("open", !panel.hidden);
+  btn.setAttribute("aria-expanded", String(!panel.hidden));
+  if (panel.hidden) return;
+  const body = document.getElementById("filterPanelBody");
+  body.innerHTML = "";
+  for (const q of filterableQs()) {
+    const f = state.filters[q.id];
+    const g = document.createElement("div");
+    g.className = "fgroup";
+    g.innerHTML = `<h4>${esc(q.friendly || q.label)}</h4>`;
+    const wrap = document.createElement("div");
+    wrap.className = "fopts";
+    for (const opt of q.options) {
+      const n = R.reduce((a, r, i) => {
+        const v = r.answers[q.id];
+        const hit = q.type === "multiselect" ? Array.isArray(v) && v.includes(opt) : String(v) === opt;
+        return a + (mask[i] && hit ? 1 : 0);
+      }, 0);
+      const chip = document.createElement("span");
+      chip.className = "chip" + (f && f.values.has(opt) ? " active" : "");
+      chip.innerHTML = `${esc(opt)} <span class="n">${n}</span>`;
+      chip.onclick = () => toggleCatFilter(q.id, opt);
+      wrap.appendChild(chip);
+    }
+    g.appendChild(wrap);
+    body.appendChild(g);
+  }
+}
+
+/* ---------- meting-wissel (tijdvergelijking) ----------
+   De stand wordt afgeleid uit de gewone state, niet apart bijgehouden:
+   kleur op de metingvraag = vergelijken; een enkel filter op de metingvraag =
+   één meting; anders alle metingen. Zo blijven legenda, filters en de wissel
+   automatisch consistent. */
+function metingMode() {
+  if (!QM) return null;
+  if (state.colorBy === QM.id) return "cmp";
+  const f = state.filters[QM.id];
+  if (f && f.type === "cat" && f.values.size === 1) return [...f.values][0];
+  return "all";
+}
+function setMetingMode(m) {
+  if (m === "cmp") {
+    if (state.colorBy !== QM.id) { state._preCmp = state.colorBy; state.colorBy = QM.id; }
+    delete state.filters[QM.id];
+  } else {
+    if (state.colorBy === QM.id) state.colorBy = state._preCmp !== undefined ? state._preCmp : null;
+    if (m === "all") delete state.filters[QM.id];
+    else state.filters[QM.id] = { type: "cat", values: new Set([m]) };
+  }
+  renderAll();
+}
+function renderMetingSwitch(mask) {
+  const box = document.getElementById("metingSwitch");
+  if (!QM) return;
+  box.classList.add("on");
+  const mode = metingMode();
+  box.innerHTML = "";
+  const mk = (html, val) => {
+    const b = document.createElement("button");
+    b.innerHTML = html;
+    if (mode === val) b.classList.add("active");
+    b.onclick = () => setMetingMode(val);
+    box.appendChild(b);
+  };
+  mk(T.metingAll, "all");
+  for (const o of QM.options) {
+    const n = R.reduce((a, r, i) => a + (mask[i] && String(r.answers[QM.id]) === o ? 1 : 0), 0);
+    mk(`${esc(o)} <span class="n">${n}</span>`, o);
+  }
+  mk(T.metingCompare, "cmp");
+}
+
+function toggleCatFilter(qid, opt) {
+  const f = state.filters[qid];
+  if (f && f.type === "cat") {
+    if (f.values.has(opt)) { f.values.delete(opt); if (!f.values.size) delete state.filters[qid]; }
+    else f.values.add(opt);
+  } else {
+    state.filters[qid] = { type: "cat", values: new Set([opt]) };
+  }
+  renderAll();
+}
+
+/* ---------- kaarten ---------- */
+const grid = document.getElementById("grid");
+const cardEls = {};
+const tableMode = {};
+
+function buildCard(q) {
+  if (q.meting) return;   // de metingvraag is een dimensie, geen grafiekkaart
+  if (q.id === DATA.kopQ) return;   // de krantenkop staat boven het verhaal
+  const card = document.createElement("div");
+  // breedte: standaard per type, met "breedte" uit de duidingsconfig als override.
+  // tripolen en balkgrafieken met veel opties of lange labels krijgen 2 kolommen,
+  // anders worden ze onleesbaar klein.
+  const longBars = q.options && (q.options.length > 8 ||
+    Math.max(...q.options.map(o => String(o).length)) > 40);
+  const size = q.size || (q.type === "open" ? "vol" :
+    q.type === "bipole" || q.type === "tripole" || q.type === "ranking" || longBars
+      ? "breed" : "smal");
+  card.className = "card qcard" + (size === "vol" ? " wide" : size === "breed" ? " wide2" : "");
+  const tHint = T.typeHint[q.type];
+  card.innerHTML = `<div class="cardtools">` +
+    (q.type !== "open" ? `<button data-act="tbl" title="${T.tableBtnTitle}">${T.tableBtn}</button>` : "") +
+    `</div><h3 title="${esc(q.label)}">${esc(q.friendly || q.label)}</h3>` +
+    (tHint ? `<div class="qtype"><span class="qhint">${esc(tHint)}</span></div>` : "") +
+    `<div class="sub"></div>` +
+    (q.type === "open" ? `<div class="storybar"><input type="search" class="story-search"
+       placeholder="${T.searchPh}" aria-label="${T.searchPh}"></div>` : "") +
+    `<div class="body"></div><div class="foot"></div>` +
+    (q.duiding ? `<div class="insight"><span class="ilabel">${T.insightLbl}</span>${esc(q.duiding)}</div>` : "");
+  grid.appendChild(card);
+  cardEls[q.id] = card;
+  const btn = card.querySelector('[data-act="tbl"]');
+  if (btn) btn.onclick = () => { tableMode[q.id] = !tableMode[q.id]; renderAll(); };
+  const ss = card.querySelector(".story-search");
+  if (ss) ss.oninput = () => setSearch(ss.value);
+}
+
+/* ----- stippenmuur: alle verhalen als stippen, helemaal bovenaan -----
+   Dit is het eerste wat de kijker ziet: niet een grafiek maar de mensen zelf.
+   Eén stip is één verteld verhaal; klikken opent het verhaal erachter, en
+   filters kleuren de rest grijs zoals in de grafieken. */
+let dotwallCard = null;
+function buildDotwall() {
+  if (DATA.stippen === false || !DATA.storyQ) return;
+  const cfg = DATA.stippen || {};
+  dotwallCard = document.createElement("div");
+  dotwallCard.className = "card qcard wide dotwall-card";
+  dotwallCard.innerHTML =
+    `<h3>${esc(cfg.title || T.dotwallTitle)}</h3>` +
+    `<p class="qhint" style="margin:6px 0 10px">${esc(cfg.text || T.dotwallText)}</p>` +
+    `<div class="sub"></div><div class="dotwall"></div>` +
+    (cfg.duiding ? `<div class="insight"><span class="ilabel">${T.insightLbl}</span>${esc(cfg.duiding)}</div>` : "");
+  grid.appendChild(dotwallCard);
+}
+function renderDotwall(mask) {
+  if (!dotwallCard) return;
+  const wall = dotwallCard.querySelector(".dotwall");
+  wall.innerHTML = "";
+  dotwallCard.querySelector(".sub").textContent =
+    T.dotwallSub(mask.filter(Boolean).length, R.length);
+  for (let i = 0; i < R.length; i++) {
+    const ghost = !mask[i];
+    const b = document.createElement("button");
+    b.className = "pdot" + (ghost ? " ghost" : "") + (state.hilite === i ? " followed" : "");
+    b.style.background = ghost ? css("--ghost") : colorOf(i);
+    const seg = segLabel(i);
+    b.setAttribute("aria-label", `${T.drawerTitle}${seg ? " — " + seg : ""}`);
+    if (!ghost) {
+      const kop = DATA.kopQ ? R[i].answers[DATA.kopQ] : null;
+      b.onmousemove = ev => showTip(
+        (kop ? `<div class="t-title">${esc(kop)}</div>` : seg ? `<div class="t-title">${esc(seg)}</div>` : "") +
+        (kop && seg ? `<div class="t-sub">${esc(seg)}</div>` : "") +
+        `<div class="t-sub">${T.dotTip}</div>`, ev);
+      b.onmouseleave = hideTip;
+      b.onclick = () => { if (state.hilite === i) { state.hilite = null; renderAll(); } else openDrawer(i); };
+    } else {
+      b.disabled = true;
+    }
+    wall.appendChild(b);
+  }
+}
+
+function buildCards() {
+  grid.innerHTML = "";
+  dotwallCard = null;
+  if (DATA.sections && DATA.sections.length) {
+    // de stippenmuur opent de eerste sectie: de kop en de inleiding daarvan
+    // staan erbóven, zodat de kijker eerst leest waar hij naar kijkt
+    let muurGezet = false;
+    for (const sec of DATA.sections) {
+      const head = document.createElement("div");
+      head.className = "section-head";
+      head.innerHTML = `<h2>${esc(sec.title)}</h2>` + (sec.text ? `<p>${esc(sec.text)}</p>` : "");
+      grid.appendChild(head);
+      if (!muurGezet) { buildDotwall(); muurGezet = true; }
+      for (const qid of sec.qids) { const q = qById[qid]; if (q) buildCard(q); }
+    }
+  } else {
+    buildDotwall();
+    for (const q of Q) buildCard(q);
+  }
+}
+
+function renderCard(q, mask) {
+  const card = cardEls[q.id];
+  if (!card) return;
+  const body = card.querySelector(".body");
+  const sub = card.querySelector(".sub");
+  const foot = card.querySelector(".foot");
+  body.innerHTML = ""; foot.textContent = "";
+  const visIdx = [], allIdx = [];
+  const isStoryQ = q.id === DATA.storyQ;
+  for (let i = 0; i < R.length; i++) {
+    const v = R[i].answers[q.id];
+    // ingesproken verhalen tellen mee als antwoord op de verhaalvraag
+    const heeftAudio = isStoryQ && audioOf(i).length > 0;
+    if ((v == null || (Array.isArray(v) && !v.length)) && !heeftAudio) continue;
+    allIdx.push(i);
+    if (mask[i]) visIdx.push(i);
+  }
+  sub.textContent = T.subAnswers(visIdx.length, allIdx.length);
+  if (tableMode[q.id]) { renderTable(q, body, visIdx); return; }
+  const cmp = QM && state.colorBy === QM.id;
+  if (q.type === "bipole") renderBipole(q, body, foot, visIdx, allIdx);
+  else if (q.type === "tripole") renderTripole(q, body, foot, visIdx, allIdx);
+  else if (q.type === "ranking") renderRanking(q, body, foot, visIdx);
+  else if (q.type === "singlechoice" || q.type === "multiselect")
+    (cmp ? renderBarsCompare(q, body, foot, visIdx) : renderBars(q, body, foot, visIdx, allIdx));
+  else if (q.type === "open") renderStories(q, body, visIdx);
+}
+
+/* ----- tabel ----- */
+function renderTable(q, body, visIdx) {
+  const t = document.createElement("table"); t.className = "tbl";
+  if (q.type === "singlechoice" || q.type === "multiselect") {
+    t.innerHTML = `<tr><th>${T.thOption}</th><th>${T.thCount}</th><th>%</th></tr>`;
+    const counts = optionCounts(q, visIdx);
+    for (const opt of q.options) {
+      const n = counts[opt] || 0;
+      t.innerHTML += `<tr><td>${esc(opt)}</td><td>${n}</td><td>${visIdx.length ? Math.round(100*n/visIdx.length) : 0}%</td></tr>`;
+    }
+  } else if (q.type === "bipole") {
+    t.innerHTML = `<tr><th>#</th><th>${T.posHeader(esc(q.poles[0]), esc(q.poles[1]))}</th></tr>`;
+    visIdx.forEach((i, k) => t.innerHTML += `<tr><td>${k + 1}</td><td>${R[i].answers[q.id].toFixed(2)}</td></tr>`);
+  } else if (q.type === "ranking") {
+    const st = rankStats(q, visIdx);
+    t.innerHTML = `<tr><th>${T.thOption}</th><th>${T.thRankMean}</th>` +
+      q.options.map((_, k) => `<th>${T.rankPos(k + 1)}</th>`).join("") + `</tr>`;
+    for (const s of st) {
+      t.innerHTML += `<tr><td>${esc(s.opt)}</td><td>${s.mean == null ? "–" : s.mean.toFixed(2)}</td>` +
+        s.counts.map(n => `<td>${n}</td>`).join("") + `</tr>`;
+    }
+  } else if (q.type === "tripole") {
+    t.innerHTML = `<tr><th>#</th>${q.poles.map(p => `<th>${esc(p)}</th>`).join("")}</tr>`;
+    visIdx.forEach((i, k) => {
+      const w = R[i].answers[q.id];
+      t.innerHTML += `<tr><td>${k + 1}</td>${w.map(x => `<td>${x.toFixed(2)}</td>`).join("")}</tr>`;
+    });
+  }
+  body.appendChild(t);
+}
+
+function optionCounts(q, idxs) {
+  const c = {};
+  for (const i of idxs) {
+    const v = R[i].answers[q.id];
+    if (q.type === "multiselect") { for (const x of v) c[x] = (c[x] || 0) + 1; }
+    else if (v != null) { const s = String(v); c[s] = (c[s] || 0) + 1; }
+  }
+  return c;
+}
+
+/* ----- ranking -----
+   Eén gestapelde balk per optie: hoe vaak belandde die op plek 1, 2, 3 …
+   Alleen het gemiddelde tonen zou verbergen wat hier juist interessant is,
+   namelijk een optie die splijt (veel eerste én veel laatste plekken). Het
+   gemiddelde bepaalt wel de volgorde, want een ranglijst hoort gesorteerd. */
+function rankStats(q, idxs) {
+  const n = q.options.length;
+  const out = q.options.map(opt => ({ opt, counts: new Array(n).fill(0), som: 0, n: 0 }));
+  for (const i of idxs) {
+    const v = R[i].answers[q.id];
+    if (!Array.isArray(v)) continue;
+    v.forEach((pos, oi) => {
+      if (!(pos >= 1 && pos <= n)) return;
+      out[oi].counts[pos - 1]++;
+      out[oi].som += pos;
+      out[oi].n++;
+    });
+  }
+  for (const r of out) r.mean = r.n ? r.som / r.n : null;
+  // ongerangschikte opties (geen enkel antwoord) onderaan in plaats van bovenaan
+  return out.sort((a, b) => (a.mean == null) - (b.mean == null) ||
+                            (a.mean - b.mean) || a.opt.localeCompare(b.opt));
+}
+
+function renderRanking(q, body, foot, visIdx) {
+  const stats = rankStats(q, visIdx);
+  const f = state.filters[q.id];
+  const wrap = document.createElement("div");
+  wrap.setAttribute("role", "img");
+  wrap.setAttribute("aria-label", T.rankAria(q.options.join(", ")));
+  for (const st of stats) {
+    const row = document.createElement("div");
+    row.className = "barrow";
+    const segs = [];
+    let cum = 0;
+    st.counts.forEach((n, k) => {
+      if (!n) return;
+      segs.push({ n, left: cum, pos: k + 1, color: css(SERIES[k % SERIES.length]) });
+      cum += n;
+    });
+    const tot = st.n || 1;
+    row.innerHTML =
+      `<span class="lbl">${esc(st.opt)}</span>` +
+      `<span class="track">` + segs.map(sg =>
+        `<span class="barseg" data-pos="${sg.pos}" style="left:${100 * sg.left / tot}%; ` +
+        `width:${100 * sg.n / tot}%; background:${sg.color}` +
+        (f && f.type === "rank" && f.opt === st.opt && f.pos === sg.pos
+          ? "; outline:2px solid var(--ink)" : "") + `"></span>`).join("") +
+      `</span>` +
+      `<span class="val">${st.mean == null ? "–" : T.rankMean(st.mean.toFixed(1))}</span>`;
+    row.querySelectorAll(".barseg").forEach(el => {
+      const pos = Number(el.dataset.pos);
+      const n = st.counts[pos - 1];
+      el.onclick = ev => { ev.stopPropagation(); toggleRankFilter(q.id, st.opt, pos); };
+      el.onmousemove = ev => showTip(
+        `<div class="t-title">${esc(st.opt)}</div>` +
+        `<div class="t-sub">${esc(T.rankTip(pos, n, visIdx.length))}</div>` +
+        `<div class="t-sub">${T.clickFilter}</div>`, ev);
+      el.onmouseleave = hideTip;
+    });
+    wrap.appendChild(row);
+  }
+  body.appendChild(wrap);
+  // legenda van plek 1 tot n: zonder deze regel is de kleurvolgorde alleen
+  // met de muis te achterhalen, en op een screenshot in een rapport helemaal niet
+  foot.innerHTML = `<div class="ranklegend">` + q.options.map((_, k) =>
+    `<span class="rankkey"><span class="dot" style="background:${css(SERIES[k % SERIES.length])}"></span>` +
+    `${esc(T.rankPos(k + 1))}</span>`).join("") + `</div>` +
+    `<div class="ranknote">${esc(T.rankFoot)}</div>`;
+}
+
+function toggleRankFilter(qid, opt, pos) {
+  const f = state.filters[qid];
+  if (f && f.type === "rank" && f.opt === opt && f.pos === pos) delete state.filters[qid];
+  else state.filters[qid] = { type: "rank", opt, pos };
+  renderAll();
+}
+
+/* ----- balken ----- */
+function renderBars(q, body, foot, visIdx, allIdx) {
+  const cVis = optionCounts(q, visIdx);
+  const cAll = optionCounts(q, allIdx);
+  const maxAll = Math.max(1, ...Object.values(cAll));
+  const f = state.filters[q.id];
+  const colorQ = state.colorBy ? qById[state.colorBy] : null;
+  // de volgorde uit de JSON is leidend (frequentie of oplopend bij ordinale schalen)
+  for (const opt of q.options) {
+    const nV = cVis[opt] || 0, nA = cAll[opt] || 0;
+    // dezelfde lens als de stippen: de zichtbare balk opgedeeld in de
+    // legenda-groepen van de kleurvraag (grijs = geen antwoord daarop)
+    let segs = null;
+    if (colorQ && nV) {
+      const counts = new Array(colorQ.options.length + 1).fill(0);
+      for (const i of visIdx) {
+        const v = R[i].answers[q.id];
+        const hit = q.type === "multiselect" ? Array.isArray(v) && v.includes(opt)
+                                             : v != null && String(v) === opt;
+        if (!hit) continue;
+        const k = segIndex(i);
+        counts[k >= 0 ? k : colorQ.options.length]++;
+      }
+      segs = [];
+      let cum = 0;
+      counts.forEach((n, k) => {
+        if (!n) return;
+        const laatste = k === colorQ.options.length;   // groep zonder kleurantwoord
+        segs.push({ n, left: cum,
+          color: laatste ? css("--ghost") : css(SERIES[k % SERIES.length]),
+          label: laatste ? T.segNoAnswer : colorQ.options[k] });
+        cum += n;
+      });
+    }
+    const row = document.createElement("div");
+    row.className = "barrow" + (f && f.values.has(opt) ? " selected" : "");
+    const barHtml = segs
+      ? segs.map(s => `<span class="barseg" style="left:${100*s.left/maxAll}%; ` +
+                      `width:${100*s.n/maxAll}%; background:${s.color}"></span>`).join("")
+      : `<span class="bar" style="width:${100*nV/maxAll}%"></span>`;
+    row.innerHTML =
+      `<span class="lbl">${esc(opt)}</span>` +
+      `<span class="track"><span class="ghostbar" style="width:${100*nA/maxAll}%"></span>` +
+      barHtml + `</span>` +
+      `<span class="val">${nV}${nA !== nV ? " / " + nA : ""}</span>`;
+    row.onclick = () => toggleCatFilter(q.id, opt);
+    row.onmousemove = ev => showTip(
+      `<div class="t-title">${esc(opt)}</div>` +
+      `<div class="t-sub">${T.barTip(nV, visIdx.length, visIdx.length ? Math.round(100*nV/visIdx.length) : 0, nA)}</div>` +
+      (segs && segs.length > 1 ? segs.map(s =>
+        `<div class="t-sub"><span style="color:${s.color}">●</span> ${esc(s.label)}: ${s.n}</div>`).join("") : "") +
+      `<div class="t-sub">${T.clickFilter}</div>`, ev);
+    row.onmouseleave = hideTip;
+    body.appendChild(row);
+  }
+  if (q.other && q.other.length) {
+    foot.textContent = T.otherPrefix + q.other.slice(0, 6).join(" · ") + (q.other.length > 6 ? " …" : "");
+  }
+}
+
+/* ----- balken in vergelijk-modus: per optie één balkje per meting.
+   Metingen verschillen vaak in omvang, dus de balken tonen het AANDEEL binnen
+   de zichtbare respondenten van die meting, niet het ruwe aantal ----- */
+function renderBarsCompare(q, body, foot, visIdx) {
+  const groups = QM.options.map((o, k) => ({ label: o, color: css(SERIES[k % SERIES.length]),
+    idx: visIdx.filter(i => String(R[i].answers[QM.id]) === o) })).filter(g => g.idx.length);
+  const counts = groups.map(g => optionCounts(q, g.idx));
+  let maxPct = 0;
+  groups.forEach((g, gi) => {
+    for (const opt of q.options) maxPct = Math.max(maxPct, (counts[gi][opt] || 0) / g.idx.length);
+  });
+  maxPct = maxPct || 1;
+  const f = state.filters[q.id];
+  for (const opt of q.options) {
+    const row = document.createElement("div");
+    row.className = "barrow" + (f && f.values.has(opt) ? " selected" : "");
+    const pcts = groups.map((g, gi) => {
+      const n = counts[gi][opt] || 0;
+      return { n, tot: g.idx.length, pct: n / g.idx.length, color: g.color, label: g.label };
+    });
+    row.innerHTML =
+      `<span class="lbl">${esc(opt)}</span>` +
+      `<span class="cmp-tracks">` + pcts.map(p =>
+        `<span class="track"><span class="bar" style="width:${100 * p.pct / maxPct}%; background:${p.color}"></span></span>`).join("") +
+      `</span><span class="val cmp">` + pcts.map(p =>
+        `<span style="color:${p.color}">${Math.round(100 * p.pct)}%</span>`).join("") + `</span>`;
+    row.onclick = () => toggleCatFilter(q.id, opt);
+    row.onmousemove = ev => showTip(
+      `<div class="t-title">${esc(opt)}</div>` +
+      pcts.map(p => `<div class="t-sub">${T.cmpBarTip(esc(p.label), p.n, p.tot, Math.round(100 * p.pct))}</div>`).join("") +
+      `<div class="t-sub">${T.clickFilter}</div>`, ev);
+    row.onmouseleave = hideTip;
+    body.appendChild(row);
+  }
+  foot.textContent = T.cmpBarFoot;
+}
+
+/* ----- bipool: nette kolommen, kleuren gegroepeerd, zichtbaar onderop ----- */
+function renderBipole(q, body, foot, visIdx, allIdx) {
+  const W = 640, PAD = 16, plotW = W - 2 * PAD;
+  let dotR = 5.5, rowH = dotR * 2 + 2;
+  const colW = dotR * 2 + 2.5;
+  const nBins = Math.floor(plotW / colW);
+  const visSet = new Set(visIdx);
+
+  // verdeel over kolommen (bins)
+  const bins = new Map();
+  for (const i of allIdx) {
+    const b = Math.min(nBins - 1, Math.floor(R[i].answers[q.id] * nBins));
+    if (!bins.has(b)) bins.set(b, []);
+    bins.get(b).push(i);
+  }
+  // sorteer binnen elke kolom: zichtbaar vóór grijs (dus dichtst bij de as),
+  // en zichtbare stippen gegroepeerd per kleur
+  let maxStack = 1;
+  for (const arr of bins.values()) {
+    arr.sort((a, b2) => {
+      const va = visSet.has(a) ? 0 : 1, vb = visSet.has(b2) ? 0 : 1;
+      if (va !== vb) return va - vb;
+      const sa = segIndex(a), sb = segIndex(b2);
+      if (sa !== sb) return (sa < 0 ? 99 : sa) - (sb < 0 ? 99 : sb);
+      return R[a].answers[q.id] - R[b2].answers[q.id];
+    });
+    maxStack = Math.max(maxStack, arr.length);
+  }
+  // bij veel respondenten: kolommen comprimeren i.p.v. de grafiek eindeloos hoog maken
+  if (maxStack * rowH > 460) { rowH = Math.max(2.2, 460 / maxStack); dotR = Math.max(3, Math.min(dotR, rowH * 1.6)); }
+  const swarmH = Math.max(3, maxStack) * rowH;
+  const axisY = swarmH + 14;
+  const cmp = QM && state.colorBy === QM.id;   // vergelijk-modus: per meting een gemiddelde
+  // lange poolteksten (hele zinnen) wrappen binnen de eigen helft van de as,
+  // anders lopen het linker- en rechterlabel in het midden door elkaar
+  const wrapPole = s => {
+    const lines = []; let cur = "";
+    for (const w2 of String(s).split(" ")) {
+      if (cur && (cur + " " + w2).length > 40) { lines.push(cur); cur = w2; }
+      else cur = cur ? cur + " " + w2 : w2;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  };
+  const linesL = wrapPole("← " + q.poles[0]);
+  const linesR = wrapPole(q.poles[1] + " →");
+  const nPole = Math.max(linesL.length, linesR.length);
+  const meanY = axisY + 20 + nPole * 15;       // gemiddelde-labels ónder de poollabels
+  const H = meanY + 13 + (cmp ? 13 : 0);       // ruimte voor gestaggerde metinglabels
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    style: "max-width:720px; margin:0 auto; cursor:crosshair; touch-action:pan-y",
+    "aria-label": T.bipoleAria(q.poles[0], q.poles[1]) });
+  if (state.hilite != null) svg.classList.add("dimmed");
+
+  const f = state.filters[q.id];
+  if (f) svg.appendChild(svgEl("rect", { class: "brushband", y: 0, height: axisY,
+    x: PAD + f.lo * plotW, width: (f.hi - f.lo) * plotW, rx: 8 }));
+
+  svg.appendChild(svgEl("line", { class: "axis-line", x1: PAD, x2: W - PAD, y1: axisY, y2: axisY }));
+  for (const t of [0, .25, .5, .75, 1]) {
+    svg.appendChild(svgEl("line", { class: "axis-line", x1: PAD + t * plotW, x2: PAD + t * plotW,
+      y1: axisY - 4, y2: axisY + 4 }));
+  }
+  const mkPole = (lines, x, anchor) => {
+    const t = svgEl("text", { class: "pole-label", "text-anchor": anchor });
+    lines.forEach((ln, li) => {
+      const ts = svgEl("tspan", { x, y: axisY + 20 + li * 15 });
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+    svg.appendChild(t);
+  };
+  mkPole(linesL, PAD, "start");
+  mkPole(linesR, W - PAD, "end");
+
+  if (visIdx.length) {
+    // in vergelijk-modus één gemiddelde-streep per meting, in de metingkleur,
+    // zodat de verschuiving t0 -> t1 in één oogopslag zichtbaar is
+    const groups = cmp
+      ? QM.options.map((o, k) => ({ idx: visIdx.filter(i => String(R[i].answers[QM.id]) === o),
+          color: css(SERIES[k % SERIES.length]), label: o })).filter(g => g.idx.length)
+      : [{ idx: visIdx, color: null, label: null }];
+    groups.forEach((g, gi) => {
+      const mean = g.idx.reduce((a, i) => a + R[i].answers[q.id], 0) / g.idx.length;
+      const mx = PAD + mean * plotW;
+      const line = svgEl("line", { class: "mean-line", x1: mx, x2: mx, y1: axisY - swarmH - 6, y2: axisY + 5 });
+      if (g.color) { line.style.stroke = g.color; line.style.strokeWidth = "2.2"; }
+      svg.appendChild(line);
+      const ml = svgEl("text", { class: "mean-lbl", x: mx, y: meanY + (gi % 2) * 13,
+        "text-anchor": mean < .08 ? "start" : mean > .92 ? "end" : "middle" });
+      ml.textContent = g.label != null ? g.label : T.meanLbl.trim();   // woord of metingnaam, geen getal
+      if (g.color) ml.style.fill = g.color;
+      svg.appendChild(ml);
+    });
+  }
+
+  for (const [b, arr] of bins) {
+    const cx = PAD + (b + 0.5) * (plotW / nBins);
+    arr.forEach((i, level) => {
+      const cy = axisY - 7 - dotR - level * rowH;
+      const ghost = !visSet.has(i);
+      const hil = state.hilite === i;
+      const c = svgEl("circle", { class: "rdot" + (ghost ? " ghosted" : "") + (hil ? " hilite" : ""),
+        cx: cx.toFixed(1), cy: cy.toFixed(1),
+        r: hil ? dotR + 2.5 : ghost ? Math.max(1.5, dotR * 0.7) : dotR,
+        fill: ghost ? css("--ghost") : colorOf(i) });
+      if (!ghost) {
+        c.addEventListener("mousemove", ev => showTip(dotTipHtml(i), ev));
+        c.addEventListener("mouseleave", hideTip);
+        c.addEventListener("click", ev => {
+          ev.stopPropagation();
+          if (brushSuppress) return;   // dit was het einde van een sleep, geen klik
+          if (state.hilite === i) { state.hilite = null; renderAll(); }   // nogmaals klikken = loslaten
+          else openDrawer(i);
+        });
+      }
+      svg.appendChild(c);
+      if (hil) svg.appendChild(svgEl("circle", { class: "hilite-ring",
+        cx: cx.toFixed(1), cy: cy.toFixed(1), r: dotR + 6.5 }));
+    });
+  }
+
+  attachBrush(svg, q, PAD, plotW);
+  body.appendChild(svg);
+  if (q.n_not_applicable) foot.textContent = T.notApplicable(q.n_not_applicable);
+}
+
+function attachBrush(svg, q, PAD, plotW) {
+  // slepen mag ook óp een stip beginnen (bij veel respondenten is er nauwelijks
+  // lege ruimte); pas na echte beweging wordt het een selectie, en dan wordt de
+  // klik op de stip onderdrukt zodat het detailpaneel niet ook opent
+  let startX = null, moved = false;
+  const toFrac = ev => {
+    const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return Math.min(1, Math.max(0, (p.x - PAD) / plotW));
+  };
+  svg.addEventListener("pointerdown", ev => {
+    startX = toFrac(ev); moved = false;
+    brushSuppress = false;   // nieuwe interactie: eerdere sleep telt niet meer
+    // NB: pas capturen zodra er echt gesleept wordt; capture bij pointerdown
+    // zou de klik op een stip naar de svg omleiden en het verhaal blokkeren
+  });
+  svg.addEventListener("pointermove", ev => {
+    if (startX == null) return;
+    const cur = toFrac(ev);
+    if (!moved && Math.abs(cur - startX) > 0.015) {
+      moved = true;
+      try { svg.setPointerCapture(ev.pointerId); } catch (e) { /* geen actieve pointer (bijv. test) */ }
+    }
+    if (moved) {
+      state.filters[q.id] = { type: "range", lo: Math.min(startX, cur), hi: Math.max(startX, cur) };
+      renderAll(q.id);
+    }
+  });
+  svg.addEventListener("pointerup", ev => {
+    if (startX != null && !moved && !ev.target.classList.contains("rdot") && state.filters[q.id]) {
+      delete state.filters[q.id]; renderAll();   // klik op lege plek = loslaten
+    } else if (moved) {
+      brushSuppress = true;   // onderdruk de klik die op deze sleep volgt
+      renderAll();
+    }
+    startX = null; moved = false;
+  });
+}
+
+/* ----- tripool: op de punt (▽), zoals het Sprockler-invulcanvas en de
+   Visualizer — pool 1 linksboven, pool 2 rechtsboven, pool 3 onder de punt */
+function renderTripole(q, body, foot, visIdx, allIdx) {
+  const W = 400, PAD = 22, topY = 46;
+  const A = { x: PAD, y: topY };                                // pool 1
+  const B = { x: W - PAD, y: topY };                            // pool 2
+  const C = { x: W / 2, y: topY + (B.x - A.x) * 0.8660254 };    // pool 3 (punt)
+  const bary = w => ({ x: w[0]*A.x + w[1]*B.x + w[2]*C.x, y: w[0]*A.y + w[1]*B.y + w[2]*C.y });
+
+  const lblText = k => q.poles[k];   // geen percentages bij de polen
+  const wrapLines = s => {
+    const lines = []; let cur = "";
+    for (const w2 of s.split(" ")) {
+      if (cur && (cur + " " + w2).length > 26) { lines.push(cur); cur = w2; }
+      else cur = cur ? cur + " " + w2 : w2;
+    }
+    lines.push(cur); return lines;
+  };
+  const botLines = wrapLines(lblText(2));
+  const H = C.y + 22 + botLines.length * 15 + 4;
+
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img",
+    style: "max-width:540px; margin:0 auto",
+    "aria-label": T.tripoleAria(q.poles.join(", ")) });
+  if (state.hilite != null) svg.classList.add("dimmed");
+
+  svg.appendChild(svgEl("path", { class: "tri-edge", d: `M${A.x},${A.y} L${B.x},${B.y} L${C.x},${C.y} Z` }));
+  const mid = (p, r) => ({ x: (p.x + r.x) / 2, y: (p.y + r.y) / 2 });
+  const mAB = mid(A, B), mBC = mid(B, C), mCA = mid(C, A);
+  svg.appendChild(svgEl("path", { class: "tri-grid",
+    d: `M${mAB.x},${mAB.y} L${mBC.x},${mBC.y} L${mCA.x},${mCA.y} Z`, fill: "none" }));
+
+  const mkLbl = (x, y, k, anchor, downward) => {
+    const t = svgEl("text", { class: "pole-label", "text-anchor": anchor });
+    const lines = k === 2 ? botLines : wrapLines(lblText(k));
+    lines.forEach((ln, i) => {
+      const ts = svgEl("tspan", { x, y: downward ? y + i * 15 : y - (lines.length - 1 - i) * 15 });
+      ts.textContent = ln;
+      t.appendChild(ts);
+    });
+    svg.appendChild(t);
+  };
+  mkLbl(A.x, A.y - 12, 0, "start");
+  mkLbl(B.x, B.y - 12, 1, "end");
+  mkLbl(C.x, C.y + 22, 2, "middle", true);
+
+  const visSet = new Set(visIdx);
+  const drawDot = (i, ghost) => {
+    const p = bary(R[i].answers[q.id]);
+    const hil = state.hilite === i;
+    const c = svgEl("circle", { class: "rdot" + (ghost ? " ghosted" : "") + (hil ? " hilite" : ""),
+      cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: hil ? 8 : ghost ? 3.8 : 5.5,
+      fill: ghost ? css("--ghost") : colorOf(i) });
+    if (!ghost) {
+      c.addEventListener("mousemove", ev => showTip(dotTipHtml(i), ev));
+      c.addEventListener("mouseleave", hideTip);
+      c.addEventListener("click", ev => {
+        ev.stopPropagation();
+        if (state.hilite === i) { state.hilite = null; renderAll(); }   // nogmaals klikken = loslaten
+        else openDrawer(i);
+      });
+    }
+    svg.appendChild(c);
+    if (hil) svg.appendChild(svgEl("circle", { class: "hilite-ring",
+      cx: p.x.toFixed(1), cy: p.y.toFixed(1), r: 12.5 }));
+  };
+  allIdx.filter(i => !visSet.has(i)).forEach(i => drawDot(i, true));
+  visIdx.filter(i => state.hilite !== i).forEach(i => drawDot(i, false));
+  if (state.hilite != null && visSet.has(state.hilite)) drawDot(state.hilite, false);
+
+  if (visIdx.length) {
+    // vergelijk-modus: per meting een gemiddelde-ring in de metingkleur
+    const cmp = QM && state.colorBy === QM.id;
+    const groups = cmp
+      ? QM.options.map((o, k) => ({ idx: visIdx.filter(i => String(R[i].answers[QM.id]) === o),
+          color: css(SERIES[k % SERIES.length]) })).filter(g => g.idx.length)
+      : [{ idx: visIdx, color: css("--ink") }];
+    for (const g of groups) {
+      const gm = [0, 1, 2].map(k => g.idx.reduce((a, i) => a + R[i].answers[q.id][k], 0) / g.idx.length);
+      const mp = bary(gm);
+      svg.appendChild(svgEl("circle", { cx: mp.x, cy: mp.y, r: 4.5, fill: "none",
+        stroke: g.color, "stroke-width": 2 }));
+    }
+  }
+  body.appendChild(svg);
+  foot.textContent = T.triFoot;
+}
+
+/* ----- verhalen ----- */
+/* audio-opnames bij een respondent (media komt uit de media-export) */
+function audioOf(i) {
+  return (R[i].media || []).filter(m => m.kind === "audio" && m.file);
+}
+function audioHtml(list) {
+  return list.map(m =>
+    `<figure class="audiofig"><figcaption>${esc(m.name || T.audioCaption)}</figcaption>` +
+    `<audio controls preload="none" src="${esc(m.file)}"></audio></figure>`).join("");
+}
+function stopAudioBubble(div) {
+  // klikken op de speler moet niet ook het detailpaneel openen
+  for (const a of div.querySelectorAll("audio")) a.onclick = ev => ev.stopPropagation();
+}
+function renderStories(q, body, visIdx) {
+  const wrap = document.createElement("div");
+  wrap.className = "stories";
+  const needle = state.search.toLowerCase();
+  const isStoryQ = q.id === DATA.storyQ;
+  let shown = 0;
+  for (const i of visIdx) {
+    const txt = R[i].answers[q.id];
+    const hasTxt = typeof txt === "string" && !!txt.trim();
+    // ingesproken verhalen: respondenten zonder tekst maar mét audio-opname
+    // horen óók op de verhaalvraag-kaart, met een speler in plaats van tekst
+    const audio = isStoryQ ? audioOf(i) : [];
+    if (!hasTxt && !audio.length) continue;
+    shown++;
+    const div = document.createElement("div");
+    div.className = "story" + (state.hilite === i ? " followed" : "");
+    div.style.borderTopColor = state.colorBy ? colorOf(i) : css("--ghost");
+    let html = "";
+    if (hasTxt) {
+      html = esc(txt);
+      if (needle) {
+        const rx = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+        html = html.replace(rx, m => `<mark>${m}</mark>`);
+      }
+    }
+    // de krantenkop van deze verteller hoort bóven zijn eigen verhaal
+    let kopHtml = "";
+    if (isStoryQ && DATA.kopQ) {
+      const kop = R[i].answers[DATA.kopQ];
+      if (typeof kop === "string" && kop.trim()) {
+        kopHtml = esc(kop);
+        if (needle) {
+          const rx = new RegExp(needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+          kopHtml = kopHtml.replace(rx, m => `<mark>${m}</mark>`);
+        }
+        kopHtml = `<div class="kop">${kopHtml}</div>`;
+      }
+    }
+    const seg = segLabel(i);
+    const tags = (seg ? `<span class="tag">${esc(seg)}</span>` : "") +
+                 (audio.length ? `<span class="tag audio">🎧 ${T.audioTag}</span>` : "");
+    div.innerHTML = (tags ? `<div class="meta">${tags}</div>` : "") + kopHtml +
+      (html ? `<div class="txt">${html}</div>` : "") +
+      audioHtml(audio);
+    div.onclick = () => openDrawer(i);
+    stopAudioBubble(div);
+    wrap.appendChild(div);
+  }
+  if (!shown) {
+    const p = document.createElement("div");
+    p.className = "leeg"; p.textContent = T.noStories;
+    wrap.appendChild(p);
+  }
+  body.appendChild(wrap);
+}
+
+/* ---------- detailpaneel: alleen open antwoorden ---------- */
+const drawer = document.getElementById("drawer");
+const scrim = document.getElementById("scrim");
+function openDrawer(i) {
+  state.hilite = i;
+  document.getElementById("drawerTitle").textContent = T.drawerTitle;
+  const tags = document.getElementById("drawerTags");
+  tags.innerHTML = "";
+  const seg = segLabel(i);
+  if (seg) {
+    const t = document.createElement("span");
+    t.className = "tag"; t.textContent = seg;
+    t.style.background = colorOf(i) + "22"; t.style.color = "inherit";
+    tags.appendChild(t);
+  }
+  // basisgegevens (leeftijd, land, …) als tags: de vragen met "profiel" uit de
+  // config, anders de segmenteerbare keuzevragen
+  const profileQs = Q.some(q => q.profile) ? Q.filter(q => q.profile) : segCandidates;
+  for (const q of profileQs) {
+    if (q.id === state.colorBy) continue;   // staat al als gekleurde tag
+    let v = R[i].answers[q.id];
+    if (v == null || (Array.isArray(v) && !v.length)) continue;
+    if (Array.isArray(v)) v = v.join(", ");
+    const t = document.createElement("span");
+    t.className = "tag";
+    // tags zijn klein: gebruik de kortste naam (kolomnaam of nette titel),
+    // niet de volle vraagtitel van de grafiekkaart
+    const tagLbl = (q.friendly && q.friendly.length < q.label.length) ? q.friendly : q.label;
+    t.textContent = `${tagLbl}: ${v}`;
+    tags.appendChild(t);
+  }
+  const b = document.getElementById("drawerBody");
+  b.innerHTML = "";
+  let any = false;
+  // krantenkop bovenaan, als kop boven het verhaal — niet als losse vraag
+  const kopTxt = DATA.kopQ ? R[i].answers[DATA.kopQ] : null;
+  if (typeof kopTxt === "string" && kopTxt.trim()) {
+    any = true;
+    const k = document.createElement("div");
+    k.className = "dkop"; k.textContent = kopTxt;
+    b.appendChild(k);
+  }
+  for (const q of Q) {
+    if (q.type !== "open" || q.id === DATA.kopQ) continue;
+    const v = R[i].answers[q.id];
+    if (typeof v !== "string" || !v.trim()) continue;
+    any = true;
+    const qa = document.createElement("div");
+    qa.className = "qa";
+    qa.innerHTML = `<div class="q">${esc(q.friendly || q.label)}</div><div class="a">${esc(v)}</div>`;
+    b.appendChild(qa);
+  }
+  // opnames en bijlagen uit de media-export: audio en video afspeelbaar,
+  // afbeeldingen als voorvertoning, documenten als link naar de mediamap
+  const media = R[i].media || [];
+  if (media.length) {
+    any = true;
+    const qa = document.createElement("div");
+    qa.className = "qa";
+    qa.innerHTML = `<div class="q">${esc(T.mediaTitle)}</div>`;
+    for (const m of media) {
+      if (m.kind === "audio" && m.file) {
+        const f = document.createElement("figure");
+        f.className = "audiofig";
+        f.innerHTML = `<figcaption>${esc(m.name || T.audioCaption)}</figcaption>` +
+          `<audio controls preload="none" src="${esc(m.file)}"></audio>`;
+        qa.appendChild(f);
+      } else if (m.kind === "video" && m.file) {
+        const v = document.createElement("video");
+        v.className = "media-video"; v.controls = true; v.preload = "none"; v.src = m.file;
+        qa.appendChild(v);
+      } else if (m.kind === "image" && m.file) {
+        const img = document.createElement("img");
+        img.className = "media-img"; img.loading = "lazy"; img.src = m.file; img.alt = m.name || "";
+        qa.appendChild(img);
+      } else if (m.file) {
+        const a2 = document.createElement("a");
+        a2.className = "media-doc"; a2.href = m.file; a2.target = "_blank";
+        a2.textContent = "📄 " + (m.name || m.file);
+        qa.appendChild(a2);
+      } else {
+        const s = document.createElement("span");
+        s.className = "media-doc nofile";
+        s.textContent = `📄 ${m.name} (${T.mediaNoFile})`;
+        qa.appendChild(s);
+      }
+    }
+    b.appendChild(qa);
+  }
+  if (R[i].consent === false) {
+    // geen deel-consent: het verhaal zit niet in dit bestand; nette melding
+    any = true;
+    const p = document.createElement("div");
+    p.className = "leeg"; p.textContent = T.noConsent;
+    b.appendChild(p);
+  }
+  if (!any) {
+    const p = document.createElement("div");
+    p.className = "leeg"; p.textContent = T.drawerEmpty;
+    b.appendChild(p);
+  }
+  drawer.classList.add("open");
+  scrim.classList.add("open");
+  renderAll();
+}
+function closeDrawer() {
+  drawer.classList.remove("open");
+  scrim.classList.remove("open");
+  renderAll();   // volg-markering blijft staan; stoppen kan via de werkbalk-chip
+}
+document.getElementById("drawerClose").onclick = closeDrawer;
+scrim.onclick = closeDrawer;
+addEventListener("keydown", ev => { if (ev.key === "Escape") closeDrawer(); });
+
+/* ---------- hoofdrender ---------- */
+function renderAll(skipQid) {
+  hideTip();   // grafieken worden vervangen; een hangende tooltip zou blijven staan
+  const mask = visibleMask();
+  document.getElementById("visN").textContent = mask.filter(Boolean).length;
+  document.getElementById("totN").textContent = R.length;
+  const anyFilter = Object.keys(state.filters).length > 0 || state.search;
+  document.getElementById("resetBtn").disabled = !anyFilter;
+  document.getElementById("followChip").classList.toggle("on", state.hilite != null);
+  document.getElementById("colorBy").value = state.colorBy || "";   // wissel kan de kleurvraag zetten
+  syncSearchBoxes();
+  renderActiveFilters();
+  renderFilterPanel(mask);
+  renderMetingSwitch(mask);
+  renderLegend(mask);
+  renderDotwall(mask);
+  for (const q of Q) {
+    if (skipQid && q.id === skipQid) continue;
+    renderCard(q, mask);
+  }
+}
+
+/* napak-pas: een smalle kaart die alleen op haar rij staat (oneven aantal in
+   een sectie) krijgt de volle breedte, zodat er geen halve lege rijen zijn */
+function packLoners() {
+  const g = document.getElementById("grid");
+  g.querySelectorAll('.qcard[data-loner]').forEach(c => {
+    c.classList.remove("wide2"); c.removeAttribute("data-loner");
+  });
+  if (getComputedStyle(g).gridTemplateColumns.split(" ").length < 2) return;
+  for (let pass = 0; pass < 3; pass++) {
+    const byTop = {};
+    for (const c of g.querySelectorAll(".qcard")) (byTop[c.offsetTop] = byTop[c.offsetTop] || []).push(c);
+    let changed = false;
+    for (const row of Object.values(byTop)) {
+      if (row.length === 1 && !row[0].classList.contains("wide") && !row[0].classList.contains("wide2")) {
+        row[0].classList.add("wide2"); row[0].setAttribute("data-loner", "1"); changed = true;
+      }
+    }
+    if (!changed) break;
+  }
+}
+addEventListener("resize", () => { clearTimeout(packLoners._t); packLoners._t = setTimeout(packLoners, 150); });
+
+renderControls();
+buildCards();
+renderAll();
+packLoners();
+</script>
+</body>
+</html>
